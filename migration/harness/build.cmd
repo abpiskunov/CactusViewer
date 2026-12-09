@@ -31,6 +31,7 @@ exit /b %errorlevel%
 
 :build
 if exist bin\CactusViewer.exe del bin\CactusViewer.exe
+if exist bin\CactusViewer.map del bin\CactusViewer.map
 if exist bin\CactusViewer.%1.exe del bin\CactusViewer.%1.exe
 call "%REPO%\b.bat" %1
 if errorlevel 1 exit /b %errorlevel%
