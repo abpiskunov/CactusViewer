@@ -286,7 +286,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_shell_"
-    linked_args: '--forbid "(?m)\sshell\.obj\s*$" --forbid "\s\?(?:WIN_DPI_Point|WndProc|center_window|get_font_file_from_system|init_all|poll_events|process_pending_thumb_uploads|render|render_histogram|run_loop|wWinMain|wait_loop|wmain)@@"'
+    linked_args: '--forbid "(?m)\s(?:wmain|wWinMain)\s+[0-9a-fA-F]+\s+f\s+main\.obj\s*$" --forbid "(?m)\sshell\.obj\s*$" --forbid "\s\?(?:WIN_DPI_Point|WndProc|center_window|get_font_file_from_system|init_all|poll_events|process_pending_thumb_uploads|render|render_histogram|run_loop|wWinMain|wait_loop|wmain)@@"'
     coverage_functions: 100
     coverage_lines: 85
 
