@@ -64,11 +64,11 @@
 {"id":"config-key_settings_start_in_fullscreen","args":["--size","700x800","--stage","images/base.png","--config","config/key_settings_start_in_fullscreen.json","--open","base.png","--steps","settle;title;shot:noisy;close"],"timeout":60}
 {"id":"key-f11","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:f11;wait:800;shot:noisy-full;key:f11;wait:800;shot:noisy-back;close"],"timeout":60}
 {"id":"key-f-fit","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:f;wait:300;shot:f;close"],"timeout":60}
-{"id":"key-g","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:g;wait:300;shot:g;close"],"timeout":60}
+{"id":"key-g","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:g;wait:1500;shot:g;close"],"timeout":60}
 {"id":"key-tab-panel","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:tab;wait:300;shot:tab;close"],"timeout":60}
-{"id":"crop-mode","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:c;wait:300;drag:200,200,450,450;wait:300;shot:crop;close"],"timeout":60}
+{"id":"crop-mode","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:c;wait:1500;drag:200,200,450,450;wait:1500;shot:crop;close"],"timeout":60}
 {"id":"wheel-zoom","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;wheel:3;wait:300;shot:zoom-in;wheel:-6;wait:300;shot:zoom-out;close"],"timeout":60}
 {"id":"drag-pan","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;wheel:4;wait:300;drag:350,400,250,300;wait:300;shot:pan;close"],"timeout":60}
 {"id":"save-as-default","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;move:350,700;wait:400;move:145,695;wait:300;click:145,695;savedialog:0:saved.dat;wait:800;close"],"timeout":60}
-{"id":"copy-ctrl-c","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:ctrl+c;wait:500;close"],"timeout":60}
+{"id":"copy-ctrl-c","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:ctrl+c;wait:500;clip:copy;close"],"timeout":60}
 {"id":"rotate-right","args":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;move:350,700;wait:400;move:570,627;wait:300;click:570,627;wait:300;shot:rot;close"],"timeout":60}

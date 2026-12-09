@@ -58,14 +58,14 @@ for p in sorted(glob.glob(os.path.join(HERE, "..", "..", "corpus", "generated", 
 base = ["--stage", "images/base.png", "--open", "base.png"]
 case("key-f11", base, ["settle", "key:f11", "wait:800", "shot:noisy-full", "key:f11", "wait:800", "shot:noisy-back", "close"])
 case("key-f-fit", base, ["settle", "key:f", "wait:300", "shot:f", "close"])
-case("key-g", base, ["settle", "key:g", "wait:300", "shot:g", "close"])
+case("key-g", base, ["settle", "key:g", "wait:1500", "shot:g", "close"])
 case("key-tab-panel", base, ["settle", "key:tab", "wait:300", "shot:tab", "close"])
-case("crop-mode", base, ["settle", "key:c", "wait:300", "drag:200,200,450,450", "wait:300", "shot:crop", "close"])
+case("crop-mode", base, ["settle", "key:c", "wait:1500", "drag:200,200,450,450", "wait:1500", "shot:crop", "close"])
 case("wheel-zoom", base, ["settle", "wheel:3", "wait:300", "shot:zoom-in", "wheel:-6", "wait:300", "shot:zoom-out", "close"])
 case("drag-pan", base, ["settle", "wheel:4", "wait:300", "drag:350,400,250,300", "wait:300", "shot:pan", "close"])
 case("save-as-default", base,
      ["settle", "move:350,700", "wait:400", "move:145,695", "wait:300", "click:145,695", "savedialog:0:saved.dat", "wait:800", "close"])
-case("copy-ctrl-c", base, ["settle", "key:ctrl+c", "wait:500", "close"])
+case("copy-ctrl-c", base, ["settle", "key:ctrl+c", "wait:500", "clip:copy", "close"])
 case("rotate-right", base, ["settle", "move:350,700", "wait:400", "move:570,627", "wait:300", "click:570,627", "wait:300", "shot:rot", "close"])
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
