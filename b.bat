@@ -33,24 +33,23 @@ for %%C in (WEB_ANIM BASE STATE UI_CORE INPUT FILE_SORT D3D_CORE WINDOW_SETTINGS
 
 set RustLib=
 set MapFlag=
+set CargoProfile=
+if "%Mode%"=="release" set CargoProfile=--release
 if %AnyRust%==1 (
-    rem Rust staticlib built with crt-static so it matches cl's default /MT CRT.
+    rem Rust staticlib built with crt-static so it matches cl's default /MT CRT. cargo reports the archive
+    rem path (JSON message) and the native libraries to link (--print native-static-libs).
     set RUSTFLAGS=-C target-feature=+crt-static
     set CARGO_TARGET_DIR=%~dp0rust\target
-    if "%Mode%"=="release" (
-        cargo build --release --locked -p migrated --manifest-path %~dp0Cargo.toml || exit /b 1
-        set RustLib=%~dp0rust\target\release\migrated.lib
-    ) else (
-        cargo build --locked -p migrated --manifest-path %~dp0Cargo.toml || exit /b 1
-        set RustLib=%~dp0rust\target\debug\migrated.lib
-    )
+    powershell -NoProfile -Command "$j=& cargo rustc %CargoProfile% --locked -p migrated --manifest-path '%~dp0Cargo.toml' --crate-type staticlib --message-format=json -- --print=native-static-libs 2>&1; $a=$j|?{$_ -is [string] -and $_.StartsWith('{')}|%%{$_|ConvertFrom-Json}|?{$_.reason -eq 'compiler-artifact' -and $_.target.name -eq 'migrated'}|select -Last 1; $n=$j|?{$_ -is [string] -and $_.StartsWith('{')}|%%{$_|ConvertFrom-Json}|?{$_.reason -eq 'compiler-message' -and $_.message.message -like 'native-static-libs:*'}|select -Last 1; if(-not $a -or $LASTEXITCODE -ne 0){$j|%%{$_.ToString()}|?{-not $_.StartsWith('{')}|Write-Host; exit 1}; $l=if($n){$n.message.message.Substring(19).Trim()}else{''}; Set-Content -Encoding ascii '%~dp0rust\target\rust-link.cmd' ('set RustLib='+($a.filenames|?{$_ -like '*.lib'}|select -First 1)),('set RustNative='+$l)"
+    if errorlevel 1 exit /b 1
+    call "%~dp0rust\target\rust-link.cmd"
     set MapFlag=/MAP:CactusViewer.map
 )
 
 pushd bin
 
 set Libs= /LIBPATH:..\lib shell32.lib d3d11.lib d3dcompiler.lib shell32.lib Ole32.lib User32.lib Gdi32.lib Gdiplus.lib freetype.lib libwebp.lib libwebpdecoder.lib windowscodecs.lib dwmapi.lib Advapi32.lib /LIBPATH:..\src res.res
-if %AnyRust%==1 set Libs=%Libs% "%RustLib%" ntdll.lib userenv.lib ws2_32.lib bcrypt.lib
+if %AnyRust%==1 set Libs=%Libs% "%RustLib%" %RustNative%
 set CompileFlags=/nologo /utf-8 /I ..\include /I ..\include\ui /I ..\include\webp /I ..\include\easyexif%RustDefines%
 set LinkFlags=/OUT:CactusViewer.exe /IGNORE:4099 /debug /subsystem:Windows %MapFlag% %Libs%
 

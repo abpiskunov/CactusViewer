@@ -19,7 +19,7 @@
     "llvm-cov": {"command": "llvm-cov --version", "found": null, "needed_from": "Behavior (rustup llvm-tools or clang-cl)"}
   },
   "network": {"registry": null, "proxy": null, "rustup_dist_server": null, "cargo_source_replacement": null},
-  "tools_crate": {"path": "migration/tools/cpp2rust-tools", "build": "cargo build --release --locked: ok", "tests": "cargo test --locked: 14 passed, 0 failed"},
+  "tools_crate": {"path": "migration/tools/cpp2rust-tools", "build": "cargo build --release --locked: ok", "tests": "cargo test --locked: 49 unit + 14 integration passed, 0 failed"},
   "build": {"release": "b.bat release (DEBUG_MODE=0): bin/CactusViewer.exe 3009536 bytes", "debug": "b.bat debug (DEBUG_MODE=1): bin/CactusViewer.exe 3175936 bytes", "outputs": ["bin/CactusViewer.exe", "src/res.res (build output, gitignored)"]},
   "missing": [],
   "result": "ready"

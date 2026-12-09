@@ -27,7 +27,7 @@ Rules:
 2. One change is either a judge change (plan, corpus, masks, harness, tools) or an
    implementation change, never both. `cpp2rust-tools policy-scan` enforces it.
 3. A unit is done when `cpp2rust-tools gate-check --gate unit --target <unit>` passes on the commit
-   **in CI**. A local pass is a claim.
+   in the task's own Validating run (no CI, DQ-07); quote the GATE line and report path.
 4. Thresholds live only in `validation-plan.yaml`.
 
 The toolchain is pinned in `rust-toolchain.toml` at the repository root. `cpp2rust-tools` means:
@@ -44,7 +44,7 @@ Results: `migration/out/gates/<gate>/<target>/report.json` and one log per check
 - Product: `bin/CactusViewer.exe` (Win32/D3D11 image viewer, one unity TU `src/main.cpp`). Build: `b.bat release|debug` under vcvars64 (use `migration\harness\build.cmd <mode>`; it sets up vcvars64). `src/res.res` is a build output and is gitignored.
 - Switches: `CPP_RUST_IMPL_<COMPONENT>=cpp|rust` per component, read by `b.bat` (default `cpp`; when any is `rust`, `b.bat` builds the `migrated` staticlib from the `rust/` workspace with crt-static, links it and writes `bin/CactusViewer.map`). No `rust/*/src` exists yet.
 - No C++ test suite: `cpp-suite` means "b.bat builds"; `corpus/test-ids.txt` is empty. No CI (DQ-07): gates are proven by each task's own Validating run.
-- Environment matrix: rows release (`b.bat release`, DEBUG_MODE=0) and debug (`b.bat debug`, DEBUG_MODE=1); `env-matrix.json` holds the process environment (locale, TZ) rows.
+- Environment matrix: rows release (`b.bat release`, DEBUG_MODE=0) and debug (`b.bat debug`, DEBUG_MODE=1); `env-matrix.json` row 0 = release, row 1 = debug (DEBUG_MODE); `harness/build.cmd both` builds both (`bin/CactusViewer.<row>.exe`) and `harness/surface.cmd` compares every case on both rows against `corpus/<component>/surface/cases.<row>.trace.jsonl`.
 - Surface cases: none recorded yet. The surface driver task records them; until then the baseline gate's `surface.cmd` runs in `allow-empty` mode (baseline only; every other gate is strict).
 
 ### Surface checklist (from the investigation; to be covered by recorded cases)

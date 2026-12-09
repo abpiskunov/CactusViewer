@@ -1,5 +1,7 @@
 @echo off
-rem Builds bin\CactusViewer.exe with the MSVC toolchain. Usage: build.cmd <release|debug>
+rem Builds bin\CactusViewer.exe with the MSVC toolchain. Usage: build.cmd <release|debug|both>
+rem both builds debug, then release (bin\CactusViewer.exe is the release build); every successful
+rem build also leaves bin\CactusViewer.<mode>.exe for the release/debug comparison rows.
 rem Switches come from the environment: CPP_RUST_IMPL_<COMPONENT>=cpp|rust (default cpp, see b.bat).
 setlocal
 set "MODE=%~1"
@@ -14,8 +16,21 @@ pushd "%~dp0..\.."
 set "REPO=%CD%"
 popd
 call "%VCVARS%" >nul
+if errorlevel 1 exit /b %errorlevel%
 cd /d "%REPO%"
+if "%MODE%"=="both" (
+    call :build debug
+    if errorlevel 1 exit /b %errorlevel%
+    call :build release
+    exit /b %errorlevel%
+)
+call :build %MODE%
+exit /b %errorlevel%
+
+:build
 if exist bin\CactusViewer.exe del bin\CactusViewer.exe
-call "%REPO%\b.bat" %MODE%
+call "%REPO%\b.bat" %1
+if errorlevel 1 exit /b %errorlevel%
 if not exist bin\CactusViewer.exe exit /b 1
-exit /b 0
+copy /y bin\CactusViewer.exe bin\CactusViewer.%1.exe >nul
+exit /b %errorlevel%

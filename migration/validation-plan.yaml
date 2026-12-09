@@ -283,7 +283,7 @@ components:
     coverage_lines: 85
 
 compare:
-  env_matrix: migration/env-matrix.json       # rows: release (DEBUG_MODE=0) and debug (DEBUG_MODE=1)
+  env_matrix: migration/env-matrix.json       # row 0 release (DEBUG_MODE=0, bin/CactusViewer.release.exe), row 1 debug (DEBUG_MODE=1, bin/CactusViewer.debug.exe)
   repeats: 3
   differences: []
 
@@ -338,8 +338,8 @@ gates:
     scope: component
     checks:
       - name: cpp-suite
-        run: "migration\\harness\\build.cmd release"
-        timeout: 1800
+        run: "migration\\harness\\build.cmd both"
+        timeout: 3600
         expect: [{exists: "bin/CactusViewer.exe"}]
       - name: record-surface-twice
         run: 'migration\harness\surface.cmd "{tools}" {component} "{out}" cpp 3 strict'
@@ -413,7 +413,7 @@ gates:
         expect: [{exists: "bin/CactusViewer.exe"}]
       - name: surface                         # env matrix (release, debug), files left behind, exit category
         run: >-
-          set "{switch_option}=rust"&& migration\harness\build.cmd release
+          set "{switch_option}=rust"&& migration\harness\build.cmd both
           && migration\harness\surface.cmd "{tools}" {component} "{out}" rust 1 strict
         timeout: 3600
         expect:
