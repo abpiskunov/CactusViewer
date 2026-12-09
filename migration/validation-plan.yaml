@@ -305,8 +305,8 @@ policy:
 
 gates:
   # Regression check for any change to the C++ itself: both build modes still build; recorded
-  # surface observations are unchanged. Until the surface driver records cases (next task after
-  # Foundation), surface.cmd in allow-empty mode reports zero cases for the baseline only.
+  # surface observations are unchanged. The surface corpus (migration/corpus/surface) is recorded, so the
+  # surface check is strict.
   baseline:
     scope: component
     checks:
@@ -315,7 +315,7 @@ gates:
         timeout: 1800
         expect: [{exists: "bin/CactusViewer.exe"}]
       - name: surface-unchanged
-        run: 'migration\harness\surface.cmd {tools} {component} "{out}" cpp 1 allow-empty'
+        run: 'migration\harness\surface.cmd {tools} {component} "{out}" cpp 1 strict'
         expect: [{json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}]
 
   behavior-proposed:

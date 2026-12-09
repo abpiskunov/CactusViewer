@@ -1,0 +1,370 @@
+{"args":{"argv":["--size","700x800","--stage","images/base.bmp","--open","base.bmp","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-bmp@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-bmp@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-bmp@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-bmp@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-bmp@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-png@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-png@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-png@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-png@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-png@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.jpg","--open","base.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-jpg@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-jpg@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-jpg@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-jpg@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-jpg@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.gif","--open","base.gif","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-gif@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-gif@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-gif@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-gif@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-gif@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.tif","--open","base.tif","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-tif@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-tif@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-tif@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-tif@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-tif@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.webp","--open","base.webp","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-webp@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-webp@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-webp@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-webp@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-webp@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.ico","--open","base.ico","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-ico@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-ico@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-ico@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-ico@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-ico@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.dds","--open","base.dds","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-dds@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-dds@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-dds@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-dds@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-dds@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.jxr","--open","base.jxr","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"codec-jxr@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"codec-jxr@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"codec-jxr@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"codec-jxr@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"codec-jxr@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/alpha.png","--open","alpha.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"alpha-png@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"alpha-png@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"alpha-png@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"alpha-png@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"alpha-png@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/alpha.webp","--open","alpha.webp","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"alpha-webp@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"alpha-webp@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"alpha-webp@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"alpha-webp@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"alpha-webp@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/lossy.webp","--open","lossy.webp","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"lossy-webp@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"lossy-webp@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"lossy-webp@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"lossy-webp@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"lossy-webp@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/notimage.png","--open","notimage.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"not-an-image@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"not-an-image@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"not-an-image@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"not-an-image@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"not-an-image@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/anim.gif","--config","config/key_settings_autoplayGIFs.json","--open","anim.gif","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"anim-gif-paused@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"anim-gif-paused@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"anim-gif-paused@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"anim-gif-paused@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"anim-gif-paused@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/anim.webp","--config","config/key_settings_autoplayGIFs.json","--open","anim.webp","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"anim-webp-paused@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"anim-webp-paused@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"anim-webp-paused@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"anim-webp-paused@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"anim-webp-paused@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif1.jpg","--open","exif1.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-1@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-1@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-1@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-1@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-1@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif2.jpg","--open","exif2.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-2@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-2@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-2@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-2@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-2@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif3.jpg","--open","exif3.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-3@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-3@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-3@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-3@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-3@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif4.jpg","--open","exif4.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-4@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-4@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-4@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-4@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-4@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif5.jpg","--open","exif5.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-5@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-5@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-5@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-5@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-5@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif6.jpg","--open","exif6.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-6@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-6@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-6@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-6@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-6@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif7.jpg","--open","exif7.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-7@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-7@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-7@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-7@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-7@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/exif8.jpg","--open","exif8.jpg","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"exif-8@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"exif-8@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"exif-8@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"exif-8@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"exif-8@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--steps","wait:800;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"no-argument@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"no-argument@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"no-argument@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"no-argument@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"no-argument@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--mkdir","empty","--open","empty","--steps","wait:800;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"empty-folder@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"empty-folder@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"empty-folder@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"empty-folder@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"empty-folder@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","folders/natural:natural","--open","natural/img1.png","--steps","settle;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:left;wait:300;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"folder-natural@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"folder-natural@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"folder-natural@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"folder-natural@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"folder-natural@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","folders/mixed:mixed","--open","mixed/a.png","--steps","settle;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:left;wait:300;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"folder-mixed@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"folder-mixed@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"folder-mixed@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"folder-mixed@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"folder-mixed@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","folders/unicode:unicode","--open","unicode","--steps","settle;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:left;wait:300;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"folder-unicode@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"folder-unicode@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"folder-unicode@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"folder-unicode@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"folder-unicode@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","folders/nonimages:nonimages","--open","nonimages","--steps","settle;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:left;wait:300;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"folder-nonimages@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"folder-nonimages@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"folder-nonimages@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"folder-nonimages@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"folder-nonimages@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","folders/single:single","--open","single/only.png","--steps","settle;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:right;wait:300;title;key:left;wait:300;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"folder-single@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"folder-single@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"folder-single@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"folder-single@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"folder-single@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/default.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-default@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-default@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-default@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-default@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-default@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/malformed_text.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-malformed_text@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-malformed_text@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-malformed_text@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-malformed_text@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-malformed_text@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/malformed_empty.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-malformed_empty@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-malformed_empty@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-malformed_empty@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-malformed_empty@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-malformed_empty@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/malformed_truncated.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-malformed_truncated@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-malformed_truncated@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-malformed_truncated@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-malformed_truncated@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-malformed_truncated@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/partial.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-partial@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-partial@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-partial@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-partial@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-partial@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/unknown_keys.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-unknown_keys@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-unknown_keys@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-unknown_keys@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-unknown_keys@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-unknown_keys@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-missing@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-missing@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-missing@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-missing@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-missing@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_bg_color.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_bg_color@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_bg_color@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_bg_color@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_bg_color@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_bg_color@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_checkerboard_color_1.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_checkerboard_color_1@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_checkerboard_color_1@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_checkerboard_color_1@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_checkerboard_color_1@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_checkerboard_color_1@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_checkerboard_color_2.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_checkerboard_color_2@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_checkerboard_color_2@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_checkerboard_color_2@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_checkerboard_color_2@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_checkerboard_color_2@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_nearest_filtering.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_nearest_filtering@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_nearest_filtering@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_nearest_filtering@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_nearest_filtering@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_nearest_filtering@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_pixel_grid.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_pixel_grid@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_pixel_grid@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_pixel_grid@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_pixel_grid@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_pixel_grid@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_always_show_gui.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_always_show_gui@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_always_show_gui@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_always_show_gui@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_always_show_gui@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_always_show_gui@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_calculate_histograms.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_calculate_histograms@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_calculate_histograms@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_calculate_histograms@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_calculate_histograms@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_calculate_histograms@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_copy_color_enclose_type.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_copy_color_enclose_type@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_copy_color_enclose_type@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_copy_color_enclose_type@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_copy_color_enclose_type@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_copy_color_enclose_type@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_copy_color_format.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_copy_color_format@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_copy_color_format@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_copy_color_format@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_copy_color_format@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_copy_color_format@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_copy_color_include_alpha.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_copy_color_include_alpha@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_copy_color_include_alpha@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_copy_color_include_alpha@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_copy_color_include_alpha@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_copy_color_include_alpha@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_copy_color_normalize_rgb.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_copy_color_normalize_rgb@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_copy_color_normalize_rgb@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_copy_color_normalize_rgb@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_copy_color_normalize_rgb@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_copy_color_normalize_rgb@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_dont_resize.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_dont_resize@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_dont_resize@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_dont_resize@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_dont_resize@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_dont_resize@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_esc_to_quit.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_esc_to_quit@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_esc_to_quit@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_esc_to_quit@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_esc_to_quit@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_esc_to_quit@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_exif.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_exif@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_exif@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_exif@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_exif@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_exif@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_hide_status_fullscreen.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_hide_status_fullscreen@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_hide_status_fullscreen@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_hide_status_fullscreen@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_hide_status_fullscreen@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_hide_status_fullscreen@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_hide_status_with_gui.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_hide_status_with_gui@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_hide_status_with_gui@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_hide_status_with_gui@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_hide_status_with_gui@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_hide_status_with_gui@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_movementinvert.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_movementinvert@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_movementinvert@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_movementinvert@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_movementinvert@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_movementinvert@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_movementmag.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_movementmag@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_movementmag@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_movementmag@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_movementmag@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_movementmag@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_newfilezoom.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_newfilezoom@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_newfilezoom@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_newfilezoom@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_newfilezoom@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_newfilezoom@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_preview_thumbs.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_preview_thumbs@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_preview_thumbs@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_preview_thumbs@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_preview_thumbs@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_preview_thumbs@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_resetpos.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_resetpos@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_resetpos@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_resetpos@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_resetpos@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_resetpos@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_resetzoom.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_resetzoom@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_resetzoom@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_resetzoom@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_resetzoom@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_resetzoom@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_selected_theme.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_selected_theme@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_selected_theme@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_selected_theme@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_selected_theme@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_selected_theme@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_shiftslowmag.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_shiftslowmag@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_shiftslowmag@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_shiftslowmag@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_shiftslowmag@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_shiftslowmag@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_sort.json","--open","base.png","--steps","settle;title;shot:main;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_sort@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_sort@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_sort@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_sort@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_sort@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_sort_filepilot.json","--open","base.png","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_sort_filepilot@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_sort_filepilot@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_sort_filepilot@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_sort_filepilot@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_sort_filepilot@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--config","config/key_settings_start_in_fullscreen.json","--open","base.png","--steps","settle;title;shot:noisy;close"],"env":{"DEBUG_MODE":"1"}},"case":"config-key_settings_start_in_fullscreen@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"config-key_settings_start_in_fullscreen@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"config-key_settings_start_in_fullscreen@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"config-key_settings_start_in_fullscreen@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"config-key_settings_start_in_fullscreen@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:f11;wait:800;shot:noisy-full;key:f11;wait:800;shot:noisy-back;close"],"env":{"DEBUG_MODE":"1"}},"case":"key-f11@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"key-f11@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"key-f11@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"key-f11@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"key-f11@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:f;wait:300;shot:f;close"],"env":{"DEBUG_MODE":"1"}},"case":"key-f-fit@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"key-f-fit@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"key-f-fit@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"key-f-fit@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"key-f-fit@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:g;wait:300;shot:g;close"],"env":{"DEBUG_MODE":"1"}},"case":"key-g@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"key-g@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"key-g@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"key-g@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"key-g@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:tab;wait:300;shot:tab;close"],"env":{"DEBUG_MODE":"1"}},"case":"key-tab-panel@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"key-tab-panel@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"key-tab-panel@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"key-tab-panel@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"key-tab-panel@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:c;wait:300;drag:200,200,450,450;wait:300;shot:crop;close"],"env":{"DEBUG_MODE":"1"}},"case":"crop-mode@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"crop-mode@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"crop-mode@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"crop-mode@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"crop-mode@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;wheel:3;wait:300;shot:zoom-in;wheel:-6;wait:300;shot:zoom-out;close"],"env":{"DEBUG_MODE":"1"}},"case":"wheel-zoom@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"wheel-zoom@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"wheel-zoom@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"wheel-zoom@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"wheel-zoom@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;wheel:4;wait:300;drag:350,400,250,300;wait:300;shot:pan;close"],"env":{"DEBUG_MODE":"1"}},"case":"drag-pan@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"drag-pan@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"drag-pan@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"drag-pan@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"drag-pan@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;move:350,700;wait:400;move:145,695;wait:300;click:145,695;savedialog:0:saved.dat;wait:800;close"],"env":{"DEBUG_MODE":"1"}},"case":"save-as-default@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"save-as-default@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"save-as-default@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"save-as-default@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"save-as-default@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;key:ctrl+c;wait:500;close"],"env":{"DEBUG_MODE":"1"}},"case":"copy-ctrl-c@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"copy-ctrl-c@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"copy-ctrl-c@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"copy-ctrl-c@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"copy-ctrl-c@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}
+{"args":{"argv":["--size","700x800","--stage","images/base.png","--open","base.png","--steps","settle;move:350,700;wait:400;move:570,627;wait:300;click:570,627;wait:300;shot:rot;close"],"env":{"DEBUG_MODE":"1"}},"case":"rotate-right@0","fn":"main","impl":"cpp","kind":"call","seq":0,"thread":0}
+{"case":"rotate-right@0","fn":"main","impl":"cpp","kind":"stdout","ret":{"lines":[]},"seq":1,"thread":0}
+{"case":"rotate-right@0","fn":"main","impl":"cpp","kind":"stderr","ret":{"lines":["  File \"Q:\\.copilot_work\\cactus-full\\home\\sb\\6scykd5rdpvg\\CactusViewer\\migration\\harness\\surface\\driver.py\", line 37\r\n","    import tempfileimport time\r\n","                          ^^^^\r\n","SyntaxError: invalid syntax\r\n"]},"seq":2,"thread":0}
+{"case":"rotate-right@0","fn":"main","impl":"cpp","kind":"fs","seq":3,"state":{},"thread":0}
+{"case":"rotate-right@0","fn":"main","impl":"cpp","kind":"exit","ret":{"category":"error","code":1},"seq":4,"thread":0}

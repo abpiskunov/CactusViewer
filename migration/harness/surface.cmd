@@ -11,7 +11,7 @@ set "OUT=%~3"
 set "IMPL=%~4"
 set "REPEAT=%~5"
 set "MODE=%~6"
-set "CASES=migration\corpus\%COMP%\cases.jsonl"
+set "CASES=migration\corpus\surface\cases.jsonl"
 if not exist "%OUT%" md "%OUT%"
 if "%MODE%"=="allow-empty" if not exist "%CASES%" (
     echo {"divergent_cases":0,"cases":0,"note":"no surface cases recorded for %COMP% yet"}> "%OUT%\surface.json"
@@ -28,10 +28,12 @@ exit /b %errorlevel%
 
 :row
 set "ROW=%1"
-set "REC=migration\corpus\%COMP%\surface\cases.%ROW%.trace.jsonl"
+set "REC=migration\corpus\surface\cases.%ROW%.trace.jsonl"
 powershell -NoProfile -Command "$m=Get-Content -Raw migration/env-matrix.json|ConvertFrom-Json; ConvertTo-Json -InputObject @($m[%IDX%]) -Compress|Set-Content -Encoding ascii (Join-Path $env:OUT 'env.%ROW%.json')"
 if errorlevel 1 exit /b 1
-"%TOOLS%" run-cases --bin bin/CactusViewer.%ROW%.exe --impl %IMPL% --repeat %REPEAT% --cases "%CASES%" --env-matrix "%OUT%\env.%ROW%.json" --out "%OUT%\surface.%IMPL%.%ROW%.jsonl"
+"%TOOLS%" run-cases --bin migration/harness/surface/driver.cmd --impl %IMPL% --repeat %REPEAT% --cases "%CASES%" --env-matrix "%OUT%\env.%ROW%.json" --out "%OUT%\surface.%IMPL%.%ROW%.jsonl"
 if errorlevel 1 exit /b 1
-"%TOOLS%" trace-diff diff --a "%REC%" --b "%OUT%\surface.%IMPL%.%ROW%.jsonl" --masks migration/masks/%COMP%.json --out "%OUT%\surface.%ROW%.json"
+set "MASKARG="
+if exist "migration\masks\%COMP%.json" set "MASKARG=--masks migration/masks/%COMP%.json"
+"%TOOLS%" trace-diff diff --a "%REC%" --b "%OUT%\surface.%IMPL%.%ROW%.jsonl" %MASKARG% --out "%OUT%\surface.%ROW%.json"
 exit /b %errorlevel%

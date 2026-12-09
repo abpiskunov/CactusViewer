@@ -1,0 +1,7 @@
+{
+ "schema": "cpp2rust-masks/1",
+ "masks": [],
+ "rewrites": [],
+ "unstable_sequences": [],
+ "note": "Noise learning (C++ against itself, repeats 3 on both rows, plus extra full and targeted runs): the only varying observation was the window screenshot hash of GIF/WEBP images, start_in_fullscreen, sort_filepilot configs and F11 toggling (animation/fullscreen/GPU timing, DQ-02). The driver therefore writes those shots (named noisy*) outside the recorded cwd, so no mask is needed and every recorded observation is stable. Proposed for Triage if those shots should be compared: ignore state.out/shot-noisy*.bmp.sha256."
+}

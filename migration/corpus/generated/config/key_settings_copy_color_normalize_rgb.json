@@ -1,0 +1,43 @@
+{
+	"settings_resetpos": 0,
+	"settings_resetzoom": 0,
+	"checkerboard_color_1": [
+		0.1599999964237213,
+		0.1599999964237213,
+		0.1599999964237213
+	],
+	"checkerboard_color_2": [
+		0.10000000149011612,
+		0.10000000149011612,
+		0.10000000149011612
+	],
+	"bg_color": [
+		0.15000000596046448,
+		0.15000000596046448,
+		0.15000000596046448,
+		0
+	],
+	"settings_autoplayGIFs": true,
+	"settings_movementmag": 2,
+	"settings_shiftslowmag": 9,
+	"settings_movementinvert": false,
+	"nearest_filtering": false,
+	"pixel_grid": false,
+	"settings_sort": true,
+	"settings_sort_filepilot": true,
+	"settings_exif": true,
+	"settings_hide_status_fullscreen": false,
+	"settings_start_in_fullscreen": false,
+	"settings_dont_resize": false,
+	"settings_selected_theme": 0,
+	"settings_calculate_histograms": false,
+	"settings_preview_thumbs": true,
+	"settings_esc_to_quit": true,
+	"settings_hide_status_with_gui": false,
+	"settings_always_show_gui": false,
+	"settings_newfilezoom": 0,
+	"settings_copy_color_format": 0,
+	"settings_copy_color_enclose_type": 0,
+	"settings_copy_color_include_alpha": false,
+	"settings_copy_color_normalize_rgb": true
+}
