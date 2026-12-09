@@ -18,17 +18,20 @@ popd
 call "%VCVARS%" >nul
 if errorlevel 1 exit /b %errorlevel%
 cd /d "%REPO%"
-if "%MODE%"=="both" (
-    call :build debug
-    if errorlevel 1 exit /b %errorlevel%
-    call :build release
-    exit /b %errorlevel%
-)
+if not "%MODE%"=="both" goto single
+rem Plain lines (no parenthesised block) so %errorlevel% is read after each build, not at parse time.
+call :build debug
+if errorlevel 1 exit /b %errorlevel%
+call :build release
+exit /b %errorlevel%
+
+:single
 call :build %MODE%
 exit /b %errorlevel%
 
 :build
 if exist bin\CactusViewer.exe del bin\CactusViewer.exe
+if exist bin\CactusViewer.%1.exe del bin\CactusViewer.%1.exe
 call "%REPO%\b.bat" %1
 if errorlevel 1 exit /b %errorlevel%
 if not exist bin\CactusViewer.exe exit /b 1

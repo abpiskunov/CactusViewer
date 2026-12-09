@@ -34,7 +34,7 @@ components:
     harness_crate: rust/web_anim-harness
     switch_option: CPP_RUST_IMPL_WEB_ANIM
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_WEB_ANIM=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_WEB_ANIM\s+)?set\s+"?CPP_RUST_IMPL_WEB_ANIM=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -50,7 +50,7 @@ components:
     harness_crate: rust/base-harness
     switch_option: CPP_RUST_IMPL_BASE
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_BASE=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_BASE\s+)?set\s+"?CPP_RUST_IMPL_BASE=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -68,7 +68,7 @@ components:
     harness_crate: rust/state-harness
     switch_option: CPP_RUST_IMPL_STATE
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_STATE=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_STATE\s+)?set\s+"?CPP_RUST_IMPL_STATE=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -85,7 +85,7 @@ components:
     harness_crate: rust/ui_core-harness
     switch_option: CPP_RUST_IMPL_UI_CORE
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_UI_CORE=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_UI_CORE\s+)?set\s+"?CPP_RUST_IMPL_UI_CORE=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -102,7 +102,7 @@ components:
     harness_crate: rust/input-harness
     switch_option: CPP_RUST_IMPL_INPUT
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_INPUT=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_INPUT\s+)?set\s+"?CPP_RUST_IMPL_INPUT=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -119,7 +119,7 @@ components:
     harness_crate: rust/file_sort-harness
     switch_option: CPP_RUST_IMPL_FILE_SORT
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_FILE_SORT=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_FILE_SORT\s+)?set\s+"?CPP_RUST_IMPL_FILE_SORT=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -137,7 +137,7 @@ components:
     harness_crate: rust/d3d_core-harness
     switch_option: CPP_RUST_IMPL_D3D_CORE
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_D3D_CORE=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_D3D_CORE\s+)?set\s+"?CPP_RUST_IMPL_D3D_CORE=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -154,7 +154,7 @@ components:
     harness_crate: rust/window_settings-harness
     switch_option: CPP_RUST_IMPL_WINDOW_SETTINGS
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_WINDOW_SETTINGS=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_WINDOW_SETTINGS\s+)?set\s+"?CPP_RUST_IMPL_WINDOW_SETTINGS=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -171,7 +171,7 @@ components:
     harness_crate: rust/save_export-harness
     switch_option: CPP_RUST_IMPL_SAVE_EXPORT
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_SAVE_EXPORT=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_SAVE_EXPORT\s+)?set\s+"?CPP_RUST_IMPL_SAVE_EXPORT=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -188,7 +188,7 @@ components:
     harness_crate: rust/image_load-harness
     switch_option: CPP_RUST_IMPL_IMAGE_LOAD
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_IMAGE_LOAD=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_IMAGE_LOAD\s+)?set\s+"?CPP_RUST_IMPL_IMAGE_LOAD=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -205,7 +205,7 @@ components:
     harness_crate: rust/folder-harness
     switch_option: CPP_RUST_IMPL_FOLDER
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_FOLDER=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_FOLDER\s+)?set\s+"?CPP_RUST_IMPL_FOLDER=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -222,7 +222,7 @@ components:
     harness_crate: rust/app_logic-harness
     switch_option: CPP_RUST_IMPL_APP_LOGIC
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_APP_LOGIC=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_APP_LOGIC\s+)?set\s+"?CPP_RUST_IMPL_APP_LOGIC=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -238,7 +238,7 @@ components:
     harness_crate: rust/widgets-harness
     switch_option: CPP_RUST_IMPL_WIDGETS
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_WIDGETS=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_WIDGETS\s+)?set\s+"?CPP_RUST_IMPL_WIDGETS=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -255,7 +255,7 @@ components:
     harness_crate: rust/update_gui-harness
     switch_option: CPP_RUST_IMPL_UPDATE_GUI
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_UPDATE_GUI=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_UPDATE_GUI\s+)?set\s+"?CPP_RUST_IMPL_UPDATE_GUI=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -272,7 +272,7 @@ components:
     harness_crate: rust/shell-harness
     switch_option: CPP_RUST_IMPL_SHELL
     switch_files: [b.bat]
-    switch_rust: 'set\s+"?CPP_RUST_IMPL_SHELL=rust'
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_SHELL\s+)?set\s+"?CPP_RUST_IMPL_SHELL=rust'
     surface: gui
     product_bin_cpp: bin/CactusViewer.exe
     product_bin_rust: bin/CactusViewer.exe
@@ -464,9 +464,9 @@ gates:
         run: "cargo nextest run -p {rust_crate_name} --locked --profile ci"
         expect: [{junit: "target/nextest/ci/junit.xml", max_failures: 0}]
       - name: build-default
-        run: "migration\\harness\\build.cmd release"
-        timeout: 1800
-        expect: [{exists: "bin/CactusViewer.exe"}]
+        run: "migration\\harness\\build.cmd both"
+        timeout: 3600
+        expect: [{exists: "bin/CactusViewer.release.exe"}, {exists: "bin/CactusViewer.debug.exe"}]
       - name: surface
         run: 'migration\harness\surface.cmd "{tools}" {component} "{out}" rust 1 strict'
         timeout: 3600
