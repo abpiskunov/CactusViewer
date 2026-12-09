@@ -56,7 +56,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_base_"
-    linked_args: ''
+    linked_args: '--forbid "\?\$(Dynarray|dynarray|StableDynarray|vec2|vec3|vec4)@|\?(lerp|lerp_v2|lerp_v3|lerp_v4|slerp_v4|debug_log|debug_log_init|debug_log_close|debug_log_wstr)@@"'
     coverage_functions: 100
     coverage_lines: 85
   state:
@@ -406,7 +406,7 @@ gates:
       - name: linked
         run: >-
           {tools} linked-check --map {link_map} {linked_args}
-          --forbid "cpp2rust[0-9_]?tap|tap@cpp2rust|cpp2rust_shadow" --require "{rust_archive}" --out {out}/linked.json
+          --forbid "cpp2rust[0-9_]?tap|tap@cpp2rust|cpp2rust_shadow" --require "{rust_archive}\S*\s+[0-9a-f]+\s+f\s+migrated:" --out {out}/linked.json
       - name: product-tests                   # no C++ tests exist; the switch build must also build in debug
         run: 'set "{switch_option}=rust"&& migration\harness\build.cmd debug'
         timeout: 3600

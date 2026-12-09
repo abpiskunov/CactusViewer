@@ -12,7 +12,7 @@ overflow-checks = false
 
 [profile.dev]
 panic = "abort"
-overflow-checks = false
+overflow-checks = true
 
 [profile.harness]
 inherits = "dev"
