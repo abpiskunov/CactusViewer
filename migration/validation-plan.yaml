@@ -1,0 +1,487 @@
+# Validation plan. Accepted by the user in Specifying; changed only by a `Plan amendment:` task
+# whose pull request the code owner approves. Every threshold of the migration is in this file.
+# Windows/MSVC adaptation: commands run under `cmd /d /s /c`; the build is b.bat (unity build, no
+# CMake/MSBuild) through migration/harness/build.cmd, which sets up vcvars64 and deletes the old exe.
+# In `run`, {name} is a placeholder and a literal brace is written {{ or }}. {tools} is the
+# cpp2rust-tools binary that runs the gate (migration/tools/cpp2rust-tools, built by cargo).
+schema: cpp-rust-plan/1
+accepted: {question: art_01M9DSASPW6J2BJC0S17F7S1P8, date: "2026-12-09"}   # DQ-07: accepted, no CI workflow
+
+product:
+  kinds: [gui]
+  build: b.bat
+  platforms: [windows-msvc-x64]
+
+third_party:
+  - {lib: libwebp, action: keep, note: "include/webp + lib/libwebp.lib, libwebpdecoder.lib; called through the bridge"}
+  - {lib: FreeType, action: keep, note: "include/freetype, lib/freetype.lib"}
+  - {lib: stb, action: keep, note: "stb_image, stb_image_write, stb_image_resize, stb_truetype, stb_rect_pack (src/stb.c)"}
+  - {lib: cJSON, action: keep, note: "src/cJSON.c"}
+  - {lib: easyexif, action: keep, note: "include/easyexif"}
+  - {lib: cute_files, action: keep, note: "include/cute_files.h"}
+  - {lib: renderdoc_app, action: keep, note: "include/renderdoc_app.h"}
+  - {lib: windows-system-apis, action: keep, note: "WIC, D3D11, d3dcompiler, Gdiplus, DWM, Shell/COM; reached from Rust through the windows crate once their callers are ported"}
+
+# Every component: level from migration/depgraph.json plus the plan's cuts of the unity TU.
+# `source_ranges` are line ranges of src/source.cpp (outline --ranges on master-2.0) that the
+# component's Prepare seam moves into `cpp_sources`; the file does not exist until then.
+# switch_option is read by b.bat; the default lives in b.bat (`switch_files`).
+# linked_args: b.bat is a unity build (only main.obj until the Prepare seams split it), so the
+# switch gate's linked check is per component by symbol. Each `--forbid` names the component's own
+# first-party object as a whole map field (`\sname.obj` at line end, so `libucrt:input.obj` does not
+# match) and the MSVC decorated names of every function and member it defines (from `outline` of
+# its files and ranges, checked against a /MAP of the all-C++ debug and release builds: each regex
+# matches only that component's symbols). The gate's `--require` anchors {rust_archive} (the
+# component's facade prefix, cpp_rust_<component>_) to the start of the map's symbol field, from
+# the Rust archive (`migrated:`).
+components:
+  web_anim:
+    level: 0
+    cpp_sources: "src/web_anim.cpp"
+    rust_crate: rust/web_anim
+    harness_crate: rust/web_anim-harness
+    switch_option: CPP_RUST_IMPL_WEB_ANIM
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_WEB_ANIM\s+)?set\s+"?CPP_RUST_IMPL_WEB_ANIM=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_web_anim_"
+    linked_args: '--forbid "(?m)\sweb_anim\.obj\s*$" --forbid "\s\?(?:webp_anim_allocate_frames|webp_anim_read_file)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  base:
+    level: 0
+    cpp_headers: "include/emaths.h include/dynarray.h include/wassentials.h src/debug_log.h"
+    rust_crate: rust/base
+    harness_crate: rust/base-harness
+    switch_option: CPP_RUST_IMPL_BASE
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_BASE\s+)?set\s+"?CPP_RUST_IMPL_BASE=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_base_"
+    linked_args: '--forbid "\s\?(?:PointInRectangle|Reflection2D|_iv2|_iv3|_v2|_v3|abso|cross|debug_log|debug_log_close|debug_log_init|debug_log_wstr|hash_djb2|lerp|lerp_v2|lerp_v3|lerp_v4|linear_combine_v4m4|logarithmic_scale|logarithmic_scale_inv|m4_ident|m4_mul_v3|m4_mul_v4|m4_no_translation|m4_rotate_spherical|m4_scale|m4_translation|m4_transpose|operations_vec2|quaternion_to_m4|rand_XOR|rand_array|rand_range|random_double|rotate_2d|signed_angle_v2|slerp_v4|unitvec_AtoB|v2_distance_2Points|v3_spherical_to_cartesian|w_tokenize|walloc|wfree)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:RandState|String8|m4)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)\?\$(?:Dynarray|StableDynarray|dynarray|vec2|vec3|vec4)@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:Dynarray|RandState|StableDynarray|String8|dynarray|m4|vec2|vec3|vec4)@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  state:
+    level: 1
+    cpp_sources: "src/state.cpp src/source.cpp"
+    cpp_headers: "src/structs.h src/main.h"
+    source_ranges: ["src/source.cpp:605-611 get_ticks", "src/source.cpp:650-657 set_to_no_file", "src/source.cpp:841-858 push_alert"]
+    rust_crate: rust/state
+    harness_crate: rust/state-harness
+    switch_option: CPP_RUST_IMPL_STATE
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_STATE\s+)?set\s+"?CPP_RUST_IMPL_STATE=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_state_"
+    linked_args: '--forbid "(?m)\sstate\.obj\s*$" --forbid "\s\?(?:get_ticks|push_alert|set_to_no_file)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:File_Data|Global|Graphics|Image|Shader_Constants_BG|Shader_Constants_Crop|Shader_Constants_Lines|Shader_Constants_Paint|Texture)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:File_Data|Global|Graphics|Image|Shader_Constants_BG|Shader_Constants_Crop|Shader_Constants_Lines|Shader_Constants_Paint|Texture)@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  ui_core:
+    level: 1
+    cpp_sources: "include/ui/ui_core.cpp include/ui/ui_platform_win32.cpp include/ui/ui_render.cpp include/ui/ui_shapes.cpp"
+    cpp_headers: "include/ui/ui_core.h include/ui/ui_platform_win32.h"
+    rust_crate: rust/ui_core
+    harness_crate: rust/ui_core-harness
+    switch_option: CPP_RUST_IMPL_UI_CORE
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_UI_CORE\s+)?set\s+"?CPP_RUST_IMPL_UI_CORE=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_ui_core_"
+    linked_args: '--forbid "(?m)\sui_core\.obj\s*$" --forbid "(?m)\sui_platform_win32\.obj\s*$" --forbid "(?m)\sui_render\.obj\s*$" --forbid "(?m)\sui_shapes\.obj\s*$" --forbid "\s\?(?:UI_animate_color_3|UI_apply_layout|UI_begin_frame|UI_callback_bring_to_front|UI_callback_finalize_auto_positions|UI_callback_finalize_custom_positions|UI_callback_set_cursors|UI_callback_solve_downwards_sizes|UI_callback_solve_upwards_sizes|UI_callback_solve_violations|UI_color4_hrz|UI_color4_sld_u32|UI_color4_sld_v3|UI_color4_sld_v4|UI_color4_vrt|UI_create_texture|UI_end_frame|UI_find_block|UI_find_else_allocate_data|UI_find_font_size_index|UI_font_size_exists|UI_free|UI_generate_unique_id|UI_get_char_input|UI_get_client_size|UI_get_current_frame_buffer|UI_get_current_parent|UI_get_mouse|UI_get_mouse_delta|UI_get_num_input|UI_get_previous_frame_buffer|UI_handle_signal|UI_hash_djb2|UI_init_context|UI_init_platform_win32|UI_intersect_rects|UI_invert_u32_color|UI_is_keydown|UI_is_keypressed|UI_is_keyup|UI_layout_solve_standalone_sizes|UI_lerp_color4|UI_lerp_f32|UI_lerp_u32|UI_load_font_file|UI_load_font_memory|UI_malloc|UI_measure_text|UI_measure_text_upto_pixels|UI_mix_gradients|UI_point_in_rect|UI_point_on_rect|UI_pop_hash|UI_pop_parent|UI_postorder_traversal|UI_preorder_traversal|UI_push_block|UI_push_hash|UI_push_parent|UI_push_text|UI_push_vertex|UI_release_char_keys|UI_release_key|UI_render|UI_round_away_from_zero|UI_set_clip_rects|UI_set_cursor|UI_set_gradient_alpha|UI_sprintf|UI_tprintf|UI_u32_to_v4|UI_v4_to_u32)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:UI_Block|UI_Color4|UI_Intersection_Rect|UI_Position|UI_Rect|UI_Vertex)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:UI_Block|UI_Color4|UI_Intersection_Rect|UI_Position|UI_Rect|UI_Vertex)@|\s\?UI_animate_color_4@@YA\?AUUI_Color4@@U1@_N110000@Z"'
+    coverage_functions: 100
+    coverage_lines: 85
+  input:
+    level: 2
+    cpp_sources: "src/input.cpp src/events.cpp"
+    source_ranges: ["src/events.cpp:1-57", "src/events.cpp:350-477"]
+    rust_crate: rust/input
+    harness_crate: rust/input-harness
+    switch_option: CPP_RUST_IMPL_INPUT
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_INPUT\s+)?set\s+"?CPP_RUST_IMPL_INPUT=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_input_"
+    linked_args: '--forbid "(?m)\sinput\.obj\s*$" --forbid "\s\?(?:get_char_input|get_client_size|get_num_input|keydn|keypress|keyrelease|keyup|mouse_down|mouse_up|post_quit|release_char_keys|reset_inputs|reset_inputs_on_focus_loss)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  file_sort:
+    level: 2
+    cpp_sources: "src/file_sort.cpp src/source.cpp"
+    source_ranges: ["src/source.cpp:1709-1947"]
+    rust_crate: rust/file_sort
+    harness_crate: rust/file_sort-harness
+    switch_option: CPP_RUST_IMPL_FILE_SORT
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_FILE_SORT\s+)?set\s+"?CPP_RUST_IMPL_FILE_SORT=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_file_sort_"
+    linked_args: '--forbid "(?m)\sfile_sort\.obj\s*$" --forbid "\s\?(?:check_valid_extention|cmp|cmp_files|get_c|get_wc|is_valid_windows_path|natural_wcscmp|remove_char|sort_folder|string_append|string_copy|string_equal)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  d3d_core:
+    level: 2
+    cpp_sources: "src/d3d_core.cpp include/ui/ui_d3d11.cpp src/source.cpp"
+    cpp_headers: "include/ui/ui_d3d11.h"
+    source_ranges: ["src/source.cpp:1-442"]
+    rust_crate: rust/d3d_core
+    harness_crate: rust/d3d_core-harness
+    switch_option: CPP_RUST_IMPL_D3D_CORE
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_D3D_CORE\s+)?set\s+"?CPP_RUST_IMPL_D3D_CORE=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_d3d_core_"
+    linked_args: '--forbid "(?m)\sd3d_core\.obj\s*$" --forbid "(?m)\sui_d3d11\.obj\s*$" --forbid "\s\?(?:UI_d3d11_compile_file|UI_d3d11_compile_memory|UI_d3d11_create_texture|UI_d3d11_get_error|UI_d3d11_get_last_error|UI_d3d11_init|UI_d3d11_push_vertex|UI_d3d11_render|compile_shader_memory|create_constants_buffer|create_shader_program|create_texture|d3d11_get_last_error|init_d3d11|set_framebuffer_size|set_main_shader_constants|upload_constants|upload_texture|win32_get_error)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:UI_D3D11_Constants)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:UI_D3D11_Constants)@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  window_settings:
+    level: 3
+    cpp_sources: "src/window_settings.cpp src/source.cpp"
+    source_ranges: ["src/source.cpp:443-487", "src/source.cpp:488-603", "src/source.cpp:1401-1535"]
+    rust_crate: rust/window_settings
+    harness_crate: rust/window_settings-harness
+    switch_option: CPP_RUST_IMPL_WINDOW_SETTINGS
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_WINDOW_SETTINGS\s+)?set\s+"?CPP_RUST_IMPL_WINDOW_SETTINGS=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_window_settings_"
+    linked_args: '--forbid "(?m)\swindow_settings\.obj\s*$" --forbid "\s\?(?:apply_scale|apply_settings|enter_fullscreen|exit_fullscreen|fit_image_1|fit_image_h|fit_image_in|fit_image_w|gcd|get_window_size|init_logo_image|is_fullscreen|load_settings|reduced_fraction|refresh_display|save_settings|set_window_size|toggle_fullscreen)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  save_export:
+    level: 3
+    cpp_sources: "src/save_export.cpp src/source.cpp"
+    source_ranges: ["src/source.cpp:2777-3209"]
+    rust_crate: rust/save_export
+    harness_crate: rust/save_export-harness
+    switch_option: CPP_RUST_IMPL_SAVE_EXPORT
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_SAVE_EXPORT\s+)?set\s+"?CPP_RUST_IMPL_SAVE_EXPORT=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_save_export_"
+    linked_args: '--forbid "(?m)\ssave_export\.obj\s*$" --forbid "\s\?(?:create_RBG|file_open_dialogue|get_GUID|get_clipboard_text|read_texture_pixel|reset_image_edit|save_as_dialogue|save_image|set_clipboard_text|should_show_gui)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  image_load:
+    level: 4
+    cpp_sources: "src/image_load.cpp src/source.cpp"
+    source_ranges: ["src/source.cpp:859-1400", "src/source.cpp:1536-1708"]
+    rust_crate: rust/image_load
+    harness_crate: rust/image_load-harness
+    switch_option: CPP_RUST_IMPL_IMAGE_LOAD
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_IMAGE_LOAD\s+)?set\s+"?CPP_RUST_IMPL_IMAGE_LOAD=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_image_load_"
+    linked_args: '--forbid "(?m)\simage_load\.obj\s*$" --forbid "\s\?(?:calculate_histogram|create_loader_inputs|load_GIF_pre|load_image_post|load_image_pre|load_image_wic_pre|load_ppm_pre|load_webp_pre|loader_thread|reset_to_no_folder|save_PPM|unload_anim_image)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  folder:
+    level: 5
+    cpp_sources: "src/folder.cpp src/source.cpp"
+    source_ranges: ["src/source.cpp:1948-2776"]
+    rust_crate: rust/folder
+    harness_crate: rust/folder-harness
+    switch_option: CPP_RUST_IMPL_FOLDER
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_FOLDER\s+)?set\s+"?CPP_RUST_IMPL_FOLDER=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_folder_"
+    linked_args: '--forbid "(?m)\sfolder\.obj\s*$" --forbid "\s\?(?:check_filepilot_sort|create_file_data_from_path|folder_scan_thread|folder_sort_thread|load_image_immediate|scan_folder|start_deferred_folder_scan|thumbs_thread)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  app_logic:
+    level: 6
+    cpp_sources: "src/app_logic.cpp src/source.cpp"
+    source_ranges: ["src/source.cpp:4327-4793"]
+    rust_crate: rust/app_logic
+    harness_crate: rust/app_logic-harness
+    switch_option: CPP_RUST_IMPL_APP_LOGIC
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_APP_LOGIC\s+)?set\s+"?CPP_RUST_IMPL_APP_LOGIC=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_app_logic_"
+    linked_args: '--forbid "(?m)\sapp_logic\.obj\s*$" --forbid "\s\?(?:UI_check_mouse|delete_current_image|get_rotated_pixel_mouse|paint_render|paint_update|shuffle_folder|update_logic)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  widgets:
+    level: 7
+    cpp_sources: "src/gui.cpp"
+    rust_crate: rust/widgets
+    harness_crate: rust/widgets-harness
+    switch_option: CPP_RUST_IMPL_WIDGETS
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_WIDGETS\s+)?set\s+"?CPP_RUST_IMPL_WIDGETS=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_widgets_"
+    linked_args: '--forbid "(?m)\sgui\.obj\s*$" --forbid "\s\?(?:UI_bar|UI_button|UI_checkbox|UI_color_picker|UI_combo|UI_edit_paint_panel|UI_files_reload_menu|UI_get_theme|UI_histogram|UI_hsv_to_rgb|UI_image_edit_button|UI_mouse_in_block|UI_mouse_in_block_force|UI_reset_disabled|UI_rgb_to_hsv|UI_separator|UI_set_disabled|UI_slider|UI_slider_fill|UI_spacer_hor|UI_spacer_ver|UI_text|UI_tooltip|lin_to_log|log_to_lin)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:UI_Button_Style|UI_Checkbox_Style|UI_Color4_Set|UI_Combo_Style|UI_Histogram_Style|UI_Image_Edit_Style|UI_Slider_Style)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:UI_Button_Style|UI_Checkbox_Style|UI_Color4_Set|UI_Combo_Style|UI_Histogram_Style|UI_Image_Edit_Style|UI_Slider_Style)@|\s\?UI_animate_color_4@@YA\?AUUI_Color4@@U1@_N11UUI_Color4_Set@@@Z"'
+    coverage_functions: 100
+    coverage_lines: 85
+  update_gui:
+    level: 8
+    cpp_sources: "src/update_gui.cpp src/source.cpp"
+    source_ranges: ["src/source.cpp:3210-4326"]
+    rust_crate: rust/update_gui
+    harness_crate: rust/update_gui-harness
+    switch_option: CPP_RUST_IMPL_UPDATE_GUI
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_UPDATE_GUI\s+)?set\s+"?CPP_RUST_IMPL_UPDATE_GUI=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_update_gui_"
+    linked_args: '--forbid "(?m)\supdate_gui\.obj\s*$" --forbid "\s\?(?:update_gui)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+  shell:
+    level: 9
+    cpp_sources: "src/shell.cpp src/main.cpp src/source.cpp src/events.cpp"
+    source_ranges: ["src/events.cpp:58-349", "src/source.cpp:604-649 (minus get_ticks)", "src/source.cpp:658-840", "src/source.cpp:4794-5017"]
+    rust_crate: rust/shell
+    harness_crate: rust/shell-harness
+    switch_option: CPP_RUST_IMPL_SHELL
+    switch_files: [b.bat]
+    switch_rust: '(?m)^\s*(?:if\s+not\s+defined\s+CPP_RUST_IMPL_SHELL\s+)?set\s+"?CPP_RUST_IMPL_SHELL=rust'
+    surface: gui
+    product_bin_cpp: bin/CactusViewer.exe
+    product_bin_rust: bin/CactusViewer.exe
+    link_map: bin/CactusViewer.map
+    rust_archive: "cpp_rust_shell_"
+    linked_args: '--forbid "(?m)\s(?:wmain|wWinMain)\s+[0-9a-fA-F]+\s+f\s+main\.obj\s*$" --forbid "(?m)\sshell\.obj\s*$" --forbid "\s\?(?:WIN_DPI_Point|WndProc|center_window|get_font_file_from_system|init_all|poll_events|process_pending_thumb_uploads|render|render_histogram|run_loop|wWinMain|wait_loop|wmain)@@"'
+    coverage_functions: 100
+    coverage_lines: 85
+
+compare:
+  env_matrix: migration/env-matrix.json       # row 0 release (DEBUG_MODE=0, bin/CactusViewer.release.exe), row 1 debug (DEBUG_MODE=1, bin/CactusViewer.debug.exe)
+  repeats: 3
+  differences: []
+
+policy:
+  protected: ["migration/validation-plan.yaml", "migration/masks/*", "migration/harness/*", "rust/*-harness/*",
+              "migration/tools/*", "migration/env-matrix.json", "rust-toolchain.toml"]
+  frozen: ["migration/corpus/*"]
+  implementation: ["rust/*/src/*"]
+  unsafe_allowed: ["rust/*/src/ffi.rs", "rust/*/src/ffi/*"]
+  approved_rebaselines: []
+
+gates:
+  # Regression check for any change to the C++ itself: both build modes still build; recorded
+  # surface observations are unchanged. Until the surface driver records cases (next task after
+  # Foundation), surface.cmd in allow-empty mode reports zero cases for the baseline only.
+  baseline:
+    scope: component
+    checks:
+      - name: cpp-suite                       # no C++ tests exist: the suite is "both builds succeed"
+        run: "migration\\harness\\build.cmd debug && migration\\harness\\build.cmd release"
+        timeout: 1800
+        expect: [{exists: "bin/CactusViewer.exe"}]
+      - name: surface-unchanged
+        run: 'migration\harness\surface.cmd {tools} {component} "{out}" cpp 1 allow-empty'
+        expect: [{json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}]
+
+  behavior-proposed:
+    scope: component
+    checks:
+      - name: cpp-suite
+        run: "migration\\harness\\build.cmd release"
+        timeout: 1800
+        expect: [{exists: "bin/CactusViewer.exe"}]
+      - name: coverage                        # clang-cl + llvm-cov export -summary-only
+        run: 'migration\harness\{component}\coverage.cmd "{out}\coverage.json"'
+        timeout: 3600
+        expect:
+          - {json: "{out}/coverage.json", field: data.0.totals.functions.percent, op: ">=", value: "{coverage_functions}"}
+          - {json: "{out}/coverage.json", field: data.0.totals.lines.percent, op: ">=", value: "{coverage_lines}"}
+      - name: harness-builds
+        run: "cargo build --profile harness --locked --manifest-path {harness_crate}/Cargo.toml"
+      - name: catalog
+        run: >-
+          {tools} catalog-lint --catalog migration/behavior/{component}.yaml
+          --plan migration/validation-plan.yaml --out {out}/catalog.json
+        expect:
+          - {json: "{out}/catalog.json", field: error_count, op: "==", value: 0}
+          - {json: "{out}/catalog.json", field: saturated, op: "==", value: true}
+          - {json: "{out}/catalog.json", field: unreasoned_uncovered, op: "==", value: 0}
+
+  behavior-ready:
+    scope: component
+    checks:
+      - name: cpp-suite
+        run: "migration\\harness\\build.cmd both"
+        timeout: 3600
+        expect: [{exists: "bin/CactusViewer.exe"}]
+      - name: record-surface-twice
+        run: 'migration\harness\surface.cmd {tools} {component} "{out}" cpp 3 strict'
+        timeout: 3600
+        expect:
+          - {json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}
+          - {json: "{out}/surface.json", field: cases, op: ">=", value: 20}
+      - name: record-seam-twice
+        run: >-
+          migration\harness\{component}\capture.cmd "{out}\seam.cpp.jsonl"
+          && {tools} trace-diff diff --a migration/corpus/{component}/seam/all.trace.jsonl
+          --b {out}/seam.cpp.jsonl --masks migration/masks/{component}.json --out {out}/seam-stable.json
+        expect:
+          - {json: "{out}/seam-stable.json", field: divergent_cases, op: "==", value: 0}
+      - name: coverage
+        run: 'migration\harness\{component}\coverage.cmd "{out}\coverage.json"'
+        timeout: 3600
+        expect:
+          - {json: "{out}/coverage.json", field: data.0.totals.functions.percent, op: ">=", value: "{coverage_functions}"}
+          - {json: "{out}/coverage.json", field: data.0.totals.lines.percent, op: ">=", value: "{coverage_lines}"}
+      - name: catalog
+        run: >-
+          {tools} catalog-lint --catalog migration/behavior/{component}.yaml
+          --plan migration/validation-plan.yaml --out {out}/catalog.json
+        expect:
+          - {json: "{out}/catalog.json", field: error_count, op: "==", value: 0}
+          - {json: "{out}/catalog.json", field: saturated, op: "==", value: true}
+          - {json: "{out}/catalog.json", field: open_questions, op: "==", value: 0}
+          - {json: "{out}/catalog.json", field: unreasoned_uncovered, op: "==", value: 0}
+
+  unit:
+    scope: unit
+    checks:
+      - name: build-lint
+        run: "cargo clippy -p {rust_crate_name} --locked -- -D warnings"
+      - name: seam-replay
+        run: >-
+          cargo run --profile harness -p {harness_crate_name} --locked -- migration/corpus/{component}/seam/all.trace.jsonl
+          {out}/seam.rust.jsonl {functions}
+          && {tools} trace-diff diff --a migration/corpus/{component}/seam/all.trace.jsonl
+          --b {out}/seam.rust.jsonl --fns {functions} --masks migration/masks/{component}.json --out {out}/seam.json
+        expect:
+          - {json: "{out}/seam.json", field: divergent_cases, op: "==", value: 0}
+          - {json: "{out}/seam.json", field: cases, op: ">=", value: 1}
+      - name: rust-tests
+        run: "cargo nextest run -p {rust_crate_name} --locked --profile ci"
+        expect: [{junit: "target/nextest/ci/junit.xml", max_failures: 0}]
+      - name: cpp-suite                      # the product still builds with every switch at its default
+        run: "migration\\harness\\build.cmd release"
+        timeout: 1800
+        expect: [{exists: "bin/CactusViewer.exe"}]
+      - name: policy
+        run: >-
+          {tools} policy-scan --base {base} --plan migration/validation-plan.yaml
+          --forbid-todo {rust_files} --out {out}/policy.json
+
+  switch:
+    scope: component
+    checks:
+      - name: build-rust-variant              # b.bat builds the staticlib, links it and writes bin/CactusViewer.map
+        run: 'set "{switch_option}=rust"&& migration\harness\build.cmd release'
+        timeout: 3600
+        expect: [{exists: "bin/CactusViewer.map"}]
+      - name: linked
+        run: >-
+          {tools} linked-check --map {link_map} {linked_args}
+          --forbid "cpp2rust[0-9_]?tap|tap@cpp2rust|cpp2rust_shadow" --require "(?m)^\s*[0-9a-f]+:[0-9a-f]+\s+{rust_archive}\S*\s+[0-9a-f]+\s+f\s+migrated:" --out {out}/linked.json
+      - name: product-tests                   # no C++ tests exist; the switch build must also build in debug
+        run: 'set "{switch_option}=rust"&& migration\harness\build.cmd debug'
+        timeout: 3600
+        expect: [{exists: "bin/CactusViewer.exe"}]
+      - name: surface                         # env matrix (release, debug), files left behind, exit category
+        run: >-
+          set "{switch_option}=rust"&& migration\harness\build.cmd both
+          && migration\harness\surface.cmd {tools} {component} "{out}" rust 1 strict
+        timeout: 3600
+        expect:
+          - {json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}
+          - {json: "{out}/surface.json", field: cases, op: ">=", value: 20}
+      - name: sanitizer                       # MSVC /fsanitize=address on the mixed build
+        run: 'migration\harness\{component}\asan.cmd'
+        timeout: 3600
+      - name: policy
+        run: >-
+          {tools} policy-scan --base {base} --plan migration/validation-plan.yaml
+          --forbid-todo {rust_crate}/src --out {out}/policy.json
+
+  behavior-proposed-cleaned:
+    scope: component
+    checks:
+      - name: harness-builds
+        run: "cargo build --profile harness --locked --manifest-path {harness_crate}/Cargo.toml"
+      - name: catalog
+        run: >-
+          {tools} catalog-lint --catalog migration/behavior/{component}.yaml
+          --plan migration/validation-plan.yaml --out {out}/catalog.json
+        expect:
+          - {json: "{out}/catalog.json", field: error_count, op: "==", value: 0}
+          - {json: "{out}/catalog.json", field: unreasoned_uncovered, op: "==", value: 0}
+
+  behavior-ready-cleaned:
+    scope: component
+    checks:
+      - name: harness-builds
+        run: "cargo build --profile harness --locked --manifest-path {harness_crate}/Cargo.toml"
+      - name: catalog
+        run: >-
+          {tools} catalog-lint --catalog migration/behavior/{component}.yaml
+          --plan migration/validation-plan.yaml --out {out}/catalog.json
+        expect:
+          - {json: "{out}/catalog.json", field: error_count, op: "==", value: 0}
+          - {json: "{out}/catalog.json", field: saturated, op: "==", value: true}
+          - {json: "{out}/catalog.json", field: open_questions, op: "==", value: 0}
+          - {json: "{out}/catalog.json", field: unreasoned_uncovered, op: "==", value: 0}
+
+  unit-cleaned:
+    scope: unit
+    checks:
+      - name: build-lint
+        run: "cargo clippy -p {rust_crate_name} --locked -- -D warnings"
+      - name: rust-tests
+        run: "cargo nextest run -p {rust_crate_name} --locked --profile ci"
+        expect: [{junit: "target/nextest/ci/junit.xml", max_failures: 0}]
+      - name: build-default
+        run: "migration\\harness\\build.cmd both"
+        timeout: 3600
+        expect: [{exists: "bin/CactusViewer.release.exe"}, {exists: "bin/CactusViewer.debug.exe"}]
+      - name: surface
+        run: 'migration\harness\surface.cmd {tools} {component} "{out}" rust 1 strict'
+        timeout: 3600
+        expect:
+          - {json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}
+          - {json: "{out}/surface.json", field: cases, op: ">=", value: 20}
+      - name: policy
+        run: >-
+          {tools} policy-scan --base {base} --plan migration/validation-plan.yaml
+          --forbid-todo {rust_files} --out {out}/policy.json

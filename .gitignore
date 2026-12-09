@@ -6,3 +6,8 @@ bin/*
 br.bat
 installer/*
 /installer
+src/res.res
+migration/out/
+migration/tools/cpp2rust-tools/target/
+/target/
+/rust/target/

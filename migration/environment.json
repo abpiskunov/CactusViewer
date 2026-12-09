@@ -1,0 +1,26 @@
+{
+  "schema": "cpp2rust-environment/1",
+  "note": "Preflight result written by Foundation from plain commands.",
+  "checked": {"date": "2026-12-09", "task": "tsk_01M9DVEKF8VTPC97BTA30CGNV6", "context": "background-task", "os": "Windows", "arch": "x86_64", "shell": "powershell"},
+  "rust": {
+    "rustup": {"command": "rustup --version", "found": true, "version": "1.29.3"},
+    "cargo": {"command": "cargo --version", "found": true, "version": "1.99.1"},
+    "rustc": {"command": "rustc --version", "found": true, "version": "1.99.1"},
+    "components": {"command": "rustup component list --installed", "have": ["clippy", "rustfmt", "llvm-tools"], "need": ["clippy", "rustfmt", "llvm-tools"]},
+    "pinned_channel": "1.99.1"
+  },
+  "cpp": {
+    "compiler": {"command": "cl (via vcvars64.bat)", "found": true, "version": "MSVC 19.44.35230, Windows SDK 10.0.28000.0, VS 2022 BuildTools"},
+    "build_system": {"command": "cmd /c \"call \\\"C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\\\" && cd /d <repo> && call <repo>\\b.bat release\"", "found": true, "version": "b.bat (unity build, no CMake/MSBuild); migration\\harness\\build.cmd <release|debug> wraps it; use an absolute path to b.bat"}
+  },
+  "git": {"command": "git --version", "found": true, "version": "2.56.1"},
+  "later": {
+    "cargo-nextest": {"command": "cargo nextest --version", "found": null, "needed_from": "first Port"},
+    "llvm-cov": {"command": "llvm-cov --version", "found": null, "needed_from": "Behavior (rustup llvm-tools or clang-cl)"}
+  },
+  "network": {"registry": null, "proxy": null, "rustup_dist_server": null, "cargo_source_replacement": null},
+  "tools_crate": {"path": "migration/tools/cpp2rust-tools", "build": "cargo build --release --locked: ok", "tests": "cargo test --locked: 49 unit + 14 integration passed, 0 failed"},
+  "build": {"release": "b.bat release (DEBUG_MODE=0): bin/CactusViewer.exe 3009536 bytes", "debug": "b.bat debug (DEBUG_MODE=1): bin/CactusViewer.exe 3175936 bytes", "outputs": ["bin/CactusViewer.exe", "src/res.res (build output, gitignored)"]},
+  "missing": [],
+  "result": "ready"
+}
