@@ -1,0 +1,17 @@
+# Workspace of the Rust port. Component crates live under rust/<component> (none yet);
+# rust/migrated is the umbrella staticlib that b.bat links when a CPP_RUST_IMPL_* switch is rust.
+[workspace]
+resolver = "2"
+members = []
+exclude = ["migration/tools/cpp2rust-tools"]
+
+[profile.release]
+panic = "abort"
+lto = false
+
+[profile.dev]
+panic = "abort"
+
+[profile.harness]
+inherits = "dev"
+panic = "unwind"

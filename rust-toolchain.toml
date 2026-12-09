@@ -1,0 +1,5 @@
+# Judge file: every worker, developer and CI builds with the same compiler.
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt", "llvm-tools"]
+profile = "minimal"
