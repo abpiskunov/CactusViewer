@@ -26,6 +26,14 @@ third_party:
 # `source_ranges` are line ranges of src/source.cpp (outline --ranges on master-2.0) that the
 # component's Prepare seam moves into `cpp_sources`; the file does not exist until then.
 # switch_option is read by b.bat; the default lives in b.bat (`switch_files`).
+# linked_args: b.bat is a unity build (only main.obj until the Prepare seams split it), so the
+# switch gate's linked check is per component by symbol. Each `--forbid` names the component's own
+# first-party object as a whole map field (`\sname.obj` at line end, so `libucrt:input.obj` does not
+# match) and the MSVC decorated names of every function and member it defines (from `outline` of
+# its files and ranges, checked against a /MAP of the all-C++ debug and release builds: each regex
+# matches only that component's symbols). The gate's `--require` anchors {rust_archive} (the
+# component's facade prefix, cpp_rust_<component>_) to the start of the map's symbol field, from
+# the Rust archive (`migrated:`).
 components:
   web_anim:
     level: 0
@@ -40,7 +48,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_web_anim_"
-    linked_args: '--forbid-sources "src/web_anim.cpp" --forbid "\?(webp_anim_allocate_frames|webp_anim_read_file)@@"'
+    linked_args: '--forbid "(?m)\sweb_anim\.obj\s*$" --forbid "\s\?(?:webp_anim_allocate_frames|webp_anim_read_file)@@"'
     coverage_functions: 100
     coverage_lines: 85
   base:
@@ -56,7 +64,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_base_"
-    linked_args: '--forbid "\?\$(Dynarray|dynarray|StableDynarray|vec2|vec3|vec4)@|\?(lerp|lerp_v2|lerp_v3|lerp_v4|slerp_v4|debug_log|debug_log_init|debug_log_close|debug_log_wstr)@@"'
+    linked_args: '--forbid "\s\?(?:PointInRectangle|Reflection2D|_iv2|_iv3|_v2|_v3|abso|cross|debug_log|debug_log_close|debug_log_init|debug_log_wstr|hash_djb2|lerp|lerp_v2|lerp_v3|lerp_v4|linear_combine_v4m4|logarithmic_scale|logarithmic_scale_inv|m4_ident|m4_mul_v3|m4_mul_v4|m4_no_translation|m4_rotate_spherical|m4_scale|m4_translation|m4_transpose|operations_vec2|quaternion_to_m4|rand_XOR|rand_array|rand_range|random_double|rotate_2d|signed_angle_v2|slerp_v4|unitvec_AtoB|v2_distance_2Points|v3_spherical_to_cartesian|w_tokenize|walloc|wfree)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:RandState|String8|m4)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)\?\$(?:Dynarray|StableDynarray|dynarray|vec2|vec3|vec4)@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:Dynarray|RandState|StableDynarray|String8|dynarray|m4|vec2|vec3|vec4)@"'
     coverage_functions: 100
     coverage_lines: 85
   state:
@@ -74,7 +82,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_state_"
-    linked_args: '--forbid-sources "src/state.cpp" --forbid "\?(get_ticks|push_alert|set_to_no_file)@@"'
+    linked_args: '--forbid "(?m)\sstate\.obj\s*$" --forbid "\s\?(?:get_ticks|push_alert|set_to_no_file)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:File_Data|Global|Graphics|Image|Shader_Constants_BG|Shader_Constants_Crop|Shader_Constants_Lines|Shader_Constants_Paint|Texture)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:File_Data|Global|Graphics|Image|Shader_Constants_BG|Shader_Constants_Crop|Shader_Constants_Lines|Shader_Constants_Paint|Texture)@"'
     coverage_functions: 100
     coverage_lines: 85
   ui_core:
@@ -91,7 +99,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_ui_core_"
-    linked_args: '--forbid-sources "include/ui/ui_core.cpp" --forbid-sources "include/ui/ui_platform_win32.cpp" --forbid-sources "include/ui/ui_render.cpp" --forbid-sources "include/ui/ui_shapes.cpp" --forbid "\?(UI_animate_color_3|UI_apply_layout|UI_begin_frame|UI_end_frame|UI_find_block|UI_handle_signal|UI_init_context|UI_load_font_file|UI_load_font_memory|UI_measure_text|UI_push_block|UI_push_parent|UI_pop_parent|UI_push_text|UI_render|UI_get_char_input|UI_get_client_size|UI_get_mouse|UI_get_mouse_delta|UI_get_num_input|UI_init_platform_win32|UI_is_keydown|UI_is_keypressed|UI_is_keyup|UI_release_char_keys|UI_release_key|UI_set_cursor)@@"'
+    linked_args: '--forbid "(?m)\sui_core\.obj\s*$" --forbid "(?m)\sui_platform_win32\.obj\s*$" --forbid "(?m)\sui_render\.obj\s*$" --forbid "(?m)\sui_shapes\.obj\s*$" --forbid "\s\?(?:UI_animate_color_3|UI_apply_layout|UI_begin_frame|UI_callback_bring_to_front|UI_callback_finalize_auto_positions|UI_callback_finalize_custom_positions|UI_callback_set_cursors|UI_callback_solve_downwards_sizes|UI_callback_solve_upwards_sizes|UI_callback_solve_violations|UI_color4_hrz|UI_color4_sld_u32|UI_color4_sld_v3|UI_color4_sld_v4|UI_color4_vrt|UI_create_texture|UI_end_frame|UI_find_block|UI_find_else_allocate_data|UI_find_font_size_index|UI_font_size_exists|UI_free|UI_generate_unique_id|UI_get_char_input|UI_get_client_size|UI_get_current_frame_buffer|UI_get_current_parent|UI_get_mouse|UI_get_mouse_delta|UI_get_num_input|UI_get_previous_frame_buffer|UI_handle_signal|UI_hash_djb2|UI_init_context|UI_init_platform_win32|UI_intersect_rects|UI_invert_u32_color|UI_is_keydown|UI_is_keypressed|UI_is_keyup|UI_layout_solve_standalone_sizes|UI_lerp_color4|UI_lerp_f32|UI_lerp_u32|UI_load_font_file|UI_load_font_memory|UI_malloc|UI_measure_text|UI_measure_text_upto_pixels|UI_mix_gradients|UI_point_in_rect|UI_point_on_rect|UI_pop_hash|UI_pop_parent|UI_postorder_traversal|UI_preorder_traversal|UI_push_block|UI_push_hash|UI_push_parent|UI_push_text|UI_push_vertex|UI_release_char_keys|UI_release_key|UI_render|UI_round_away_from_zero|UI_set_clip_rects|UI_set_cursor|UI_set_gradient_alpha|UI_sprintf|UI_tprintf|UI_u32_to_v4|UI_v4_to_u32)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:UI_Block|UI_Color4|UI_Intersection_Rect|UI_Position|UI_Rect|UI_Vertex)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:UI_Block|UI_Color4|UI_Intersection_Rect|UI_Position|UI_Rect|UI_Vertex)@|\s\?UI_animate_color_4@@YA\?AUUI_Color4@@U1@_N110000@Z"'
     coverage_functions: 100
     coverage_lines: 85
   input:
@@ -108,7 +116,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_input_"
-    linked_args: '--forbid-sources "src/input.cpp" --forbid "\?(get_char_input|get_client_size|get_num_input|keydn|keypress|keyrelease|keyup|mouse_down|mouse_up|post_quit|release_char_keys|reset_inputs|reset_inputs_on_focus_loss)@@"'
+    linked_args: '--forbid "(?m)\sinput\.obj\s*$" --forbid "\s\?(?:get_char_input|get_client_size|get_num_input|keydn|keypress|keyrelease|keyup|mouse_down|mouse_up|post_quit|release_char_keys|reset_inputs|reset_inputs_on_focus_loss)@@"'
     coverage_functions: 100
     coverage_lines: 85
   file_sort:
@@ -125,7 +133,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_file_sort_"
-    linked_args: '--forbid-sources "src/file_sort.cpp" --forbid "\?(check_valid_extention|cmp|cmp_files|get_c|get_wc|is_valid_windows_path|natural_wcscmp|remove_char|sort_folder|string_append|string_copy|string_equal)@@"'
+    linked_args: '--forbid "(?m)\sfile_sort\.obj\s*$" --forbid "\s\?(?:check_valid_extention|cmp|cmp_files|get_c|get_wc|is_valid_windows_path|natural_wcscmp|remove_char|sort_folder|string_append|string_copy|string_equal)@@"'
     coverage_functions: 100
     coverage_lines: 85
   d3d_core:
@@ -143,7 +151,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_d3d_core_"
-    linked_args: '--forbid-sources "src/d3d_core.cpp" --forbid-sources "include/ui/ui_d3d11.cpp" --forbid "\?(compile_shader_memory|create_constants_buffer|create_shader_program|create_texture|d3d11_get_last_error|init_d3d11|set_framebuffer_size|set_main_shader_constants|upload_constants|upload_texture|win32_get_error|UI_d3d11_compile_file|UI_d3d11_compile_memory|UI_d3d11_create_texture|UI_d3d11_get_error|UI_d3d11_get_last_error|UI_d3d11_init|UI_d3d11_push_vertex|UI_d3d11_render)@@"'
+    linked_args: '--forbid "(?m)\sd3d_core\.obj\s*$" --forbid "(?m)\sui_d3d11\.obj\s*$" --forbid "\s\?(?:UI_d3d11_compile_file|UI_d3d11_compile_memory|UI_d3d11_create_texture|UI_d3d11_get_error|UI_d3d11_get_last_error|UI_d3d11_init|UI_d3d11_push_vertex|UI_d3d11_render|compile_shader_memory|create_constants_buffer|create_shader_program|create_texture|d3d11_get_last_error|init_d3d11|set_framebuffer_size|set_main_shader_constants|upload_constants|upload_texture|win32_get_error)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:UI_D3D11_Constants)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:UI_D3D11_Constants)@"'
     coverage_functions: 100
     coverage_lines: 85
   window_settings:
@@ -160,7 +168,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_window_settings_"
-    linked_args: '--forbid-sources "src/window_settings.cpp" --forbid "\?(apply_scale|apply_settings|enter_fullscreen|exit_fullscreen|fit_image_1|fit_image_h|fit_image_in|fit_image_w|gcd|get_window_size|init_logo_image|is_fullscreen|load_settings|reduced_fraction|refresh_display|save_settings|set_window_size|toggle_fullscreen)@@"'
+    linked_args: '--forbid "(?m)\swindow_settings\.obj\s*$" --forbid "\s\?(?:apply_scale|apply_settings|enter_fullscreen|exit_fullscreen|fit_image_1|fit_image_h|fit_image_in|fit_image_w|gcd|get_window_size|init_logo_image|is_fullscreen|load_settings|reduced_fraction|refresh_display|save_settings|set_window_size|toggle_fullscreen)@@"'
     coverage_functions: 100
     coverage_lines: 85
   save_export:
@@ -177,7 +185,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_save_export_"
-    linked_args: '--forbid-sources "src/save_export.cpp" --forbid "\?(create_RBG|file_open_dialogue|get_clipboard_text|get_GUID|read_texture_pixel|reset_image_edit|save_as_dialogue|save_image|set_clipboard_text|should_show_gui)@@"'
+    linked_args: '--forbid "(?m)\ssave_export\.obj\s*$" --forbid "\s\?(?:create_RBG|file_open_dialogue|get_GUID|get_clipboard_text|read_texture_pixel|reset_image_edit|save_as_dialogue|save_image|set_clipboard_text|should_show_gui)@@"'
     coverage_functions: 100
     coverage_lines: 85
   image_load:
@@ -194,7 +202,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_image_load_"
-    linked_args: '--forbid-sources "src/image_load.cpp" --forbid "\?(calculate_histogram|create_loader_inputs|load_GIF_pre|load_image_post|load_image_pre|load_image_wic_pre|load_ppm_pre|load_webp_pre|loader_thread|reset_to_no_folder|save_PPM|unload_anim_image)@@"'
+    linked_args: '--forbid "(?m)\simage_load\.obj\s*$" --forbid "\s\?(?:calculate_histogram|create_loader_inputs|load_GIF_pre|load_image_post|load_image_pre|load_image_wic_pre|load_ppm_pre|load_webp_pre|loader_thread|reset_to_no_folder|save_PPM|unload_anim_image)@@"'
     coverage_functions: 100
     coverage_lines: 85
   folder:
@@ -211,7 +219,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_folder_"
-    linked_args: '--forbid-sources "src/folder.cpp" --forbid "\?(check_filepilot_sort|create_file_data_from_path|folder_scan_thread|folder_sort_thread|load_image_immediate|scan_folder|start_deferred_folder_scan|thumbs_thread)@@"'
+    linked_args: '--forbid "(?m)\sfolder\.obj\s*$" --forbid "\s\?(?:check_filepilot_sort|create_file_data_from_path|folder_scan_thread|folder_sort_thread|load_image_immediate|scan_folder|start_deferred_folder_scan|thumbs_thread)@@"'
     coverage_functions: 100
     coverage_lines: 85
   app_logic:
@@ -228,7 +236,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_app_logic_"
-    linked_args: '--forbid-sources "src/app_logic.cpp" --forbid "\?(delete_current_image|get_rotated_pixel_mouse|paint_render|paint_update|shuffle_folder|UI_check_mouse|update_logic)@@"'
+    linked_args: '--forbid "(?m)\sapp_logic\.obj\s*$" --forbid "\s\?(?:UI_check_mouse|delete_current_image|get_rotated_pixel_mouse|paint_render|paint_update|shuffle_folder|update_logic)@@"'
     coverage_functions: 100
     coverage_lines: 85
   widgets:
@@ -244,7 +252,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_widgets_"
-    linked_args: '--forbid-sources "src/gui.cpp" --forbid "\?(lin_to_log|log_to_lin|UI_animate_color_4|UI_bar|UI_button|UI_checkbox|UI_color_picker|UI_combo|UI_edit_paint_panel|UI_files_reload_menu|UI_get_theme|UI_histogram|UI_hsv_to_rgb|UI_image_edit_button|UI_mouse_in_block|UI_mouse_in_block_force|UI_reset_disabled|UI_rgb_to_hsv|UI_separator|UI_set_disabled|UI_slider|UI_slider_fill|UI_spacer_hor|UI_spacer_ver|UI_text|UI_tooltip)@@"'
+    linked_args: '--forbid "(?m)\sgui\.obj\s*$" --forbid "\s\?(?:UI_bar|UI_button|UI_checkbox|UI_color_picker|UI_combo|UI_edit_paint_panel|UI_files_reload_menu|UI_get_theme|UI_histogram|UI_hsv_to_rgb|UI_image_edit_button|UI_mouse_in_block|UI_mouse_in_block_force|UI_reset_disabled|UI_rgb_to_hsv|UI_separator|UI_set_disabled|UI_slider|UI_slider_fill|UI_spacer_hor|UI_spacer_ver|UI_text|UI_tooltip|lin_to_log|log_to_lin)@@|\s\?(?:\?_?[0-9A-Z]|\w+@)(?:UI_Button_Style|UI_Checkbox_Style|UI_Color4_Set|UI_Combo_Style|UI_Histogram_Style|UI_Image_Edit_Style|UI_Slider_Style)@@|\s\?\?_?[0-9A-Z]@YA\S*U(?:\?\$)?(?:UI_Button_Style|UI_Checkbox_Style|UI_Color4_Set|UI_Combo_Style|UI_Histogram_Style|UI_Image_Edit_Style|UI_Slider_Style)@|\s\?UI_animate_color_4@@YA\?AUUI_Color4@@U1@_N11UUI_Color4_Set@@@Z"'
     coverage_functions: 100
     coverage_lines: 85
   update_gui:
@@ -261,7 +269,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_update_gui_"
-    linked_args: '--forbid-sources "src/update_gui.cpp" --forbid "\?update_gui@@"'
+    linked_args: '--forbid "(?m)\supdate_gui\.obj\s*$" --forbid "\s\?(?:update_gui)@@"'
     coverage_functions: 100
     coverage_lines: 85
   shell:
@@ -278,7 +286,7 @@ components:
     product_bin_rust: bin/CactusViewer.exe
     link_map: bin/CactusViewer.map
     rust_archive: "cpp_rust_shell_"
-    linked_args: '--forbid-sources "src/shell.cpp" --forbid "\?(center_window|get_font_file_from_system|init_all|process_pending_thumb_uploads|render|render_histogram|poll_events|run_loop|wait_loop|WIN_DPI_Point|WndProc)@@"'
+    linked_args: '--forbid "(?m)\sshell\.obj\s*$" --forbid "\s\?(?:WIN_DPI_Point|WndProc|center_window|get_font_file_from_system|init_all|poll_events|process_pending_thumb_uploads|render|render_histogram|run_loop|wWinMain|wait_loop|wmain)@@"'
     coverage_functions: 100
     coverage_lines: 85
 
@@ -406,7 +414,7 @@ gates:
       - name: linked
         run: >-
           {tools} linked-check --map {link_map} {linked_args}
-          --forbid "cpp2rust[0-9_]?tap|tap@cpp2rust|cpp2rust_shadow" --require "{rust_archive}\S*\s+[0-9a-f]+\s+f\s+migrated:" --out {out}/linked.json
+          --forbid "cpp2rust[0-9_]?tap|tap@cpp2rust|cpp2rust_shadow" --require "(?m)^\s*[0-9a-f]+:[0-9a-f]+\s+{rust_archive}\S*\s+[0-9a-f]+\s+f\s+migrated:" --out {out}/linked.json
       - name: product-tests                   # no C++ tests exist; the switch build must also build in debug
         run: 'set "{switch_option}=rust"&& migration\harness\build.cmd debug'
         timeout: 3600

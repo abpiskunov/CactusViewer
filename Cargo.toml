@@ -8,7 +8,7 @@ exclude = ["migration/tools/cpp2rust-tools"]
 [profile.release]
 panic = "abort"
 lto = false
-overflow-checks = false
+overflow-checks = true
 
 [profile.dev]
 panic = "abort"
