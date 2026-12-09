@@ -32,7 +32,7 @@ for %%C in (WEB_ANIM BASE STATE UI_CORE INPUT FILE_SORT D3D_CORE WINDOW_SETTINGS
 )
 
 set RustLib=
-set MapFlag=
+set MapFlag=/MAP:CactusViewer.map
 set CargoProfile=
 if "%Mode%"=="release" set CargoProfile=--release
 if %AnyRust%==1 (
@@ -43,7 +43,6 @@ if %AnyRust%==1 (
     powershell -NoProfile -Command "$j=& cargo rustc %CargoProfile% --locked -p migrated --manifest-path '%~dp0Cargo.toml' --crate-type staticlib --message-format=json -- --print=native-static-libs 2>&1; $a=$j|?{$_ -is [string] -and $_.StartsWith('{')}|%%{$_|ConvertFrom-Json}|?{$_.reason -eq 'compiler-artifact' -and $_.target.name -eq 'migrated'}|select -Last 1; $n=$j|?{$_ -is [string] -and $_.StartsWith('{')}|%%{$_|ConvertFrom-Json}|?{$_.reason -eq 'compiler-message' -and $_.message.message -like 'native-static-libs:*'}|select -Last 1; if(-not $a -or $LASTEXITCODE -ne 0){$j|%%{$_.ToString()}|?{-not $_.StartsWith('{')}|Write-Host; exit 1}; $l=if($n){$n.message.message.Substring(19).Trim()}else{''}; Set-Content -Encoding ascii '%~dp0rust\target\rust-link.cmd' ('set RustLib='+($a.filenames|?{$_ -like '*.lib'}|select -First 1)),('set RustNative='+$l)"
     if errorlevel 1 exit /b 1
     call "%~dp0rust\target\rust-link.cmd"
-    set MapFlag=/MAP:CactusViewer.map
 )
 
 pushd bin
