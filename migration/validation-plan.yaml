@@ -307,7 +307,7 @@ gates:
         timeout: 1800
         expect: [{exists: "bin/CactusViewer.exe"}]
       - name: surface-unchanged
-        run: 'migration\harness\surface.cmd "{tools}" {component} "{out}" cpp 1 allow-empty'
+        run: 'migration\harness\surface.cmd {tools} {component} "{out}" cpp 1 allow-empty'
         expect: [{json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}]
 
   behavior-proposed:
@@ -342,7 +342,7 @@ gates:
         timeout: 3600
         expect: [{exists: "bin/CactusViewer.exe"}]
       - name: record-surface-twice
-        run: 'migration\harness\surface.cmd "{tools}" {component} "{out}" cpp 3 strict'
+        run: 'migration\harness\surface.cmd {tools} {component} "{out}" cpp 3 strict'
         timeout: 3600
         expect:
           - {json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}
@@ -414,7 +414,7 @@ gates:
       - name: surface                         # env matrix (release, debug), files left behind, exit category
         run: >-
           set "{switch_option}=rust"&& migration\harness\build.cmd both
-          && migration\harness\surface.cmd "{tools}" {component} "{out}" rust 1 strict
+          && migration\harness\surface.cmd {tools} {component} "{out}" rust 1 strict
         timeout: 3600
         expect:
           - {json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}
@@ -468,7 +468,7 @@ gates:
         timeout: 3600
         expect: [{exists: "bin/CactusViewer.release.exe"}, {exists: "bin/CactusViewer.debug.exe"}]
       - name: surface
-        run: 'migration\harness\surface.cmd "{tools}" {component} "{out}" rust 1 strict'
+        run: 'migration\harness\surface.cmd {tools} {component} "{out}" rust 1 strict'
         timeout: 3600
         expect:
           - {json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}
