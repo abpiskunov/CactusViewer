@@ -34,7 +34,8 @@ import shutil
 import struct
 import subprocess
 import sys
-import tempfileimport time
+import tempfile
+import time
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
@@ -501,8 +502,11 @@ def main(argv):
             w, ht, px = capture(h)
             # shots named noisy* vary between runs of the C++ (animation, fullscreen, GPU): taken
             # and written outside the cwd, so they are not part of the recorded observation
-            base = tempfile.gettempdir() if arg.startswith("noisy") else out
+            noisy = arg.startswith("noisy")
+            base = (os.environ.get("CV_NOISY_DIR") or tempfile.gettempdir()) if noisy else out
             write(os.path.join(base, "shot-%s.bmp" % arg), bmp_bytes(w, ht, px))
+            if noisy:
+                print("shot %s: %dx%d (pixels not recorded)" % (arg, w, ht))
         elif op == "clip":
             time.sleep(0.5)
             c = clipboard_bitmap()

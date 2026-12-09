@@ -315,8 +315,10 @@ gates:
         timeout: 1800
         expect: [{exists: "bin/CactusViewer.exe"}]
       - name: surface-unchanged
-        run: 'migration\harness\surface.cmd {tools} {component} "{out}" cpp 1 strict'
-        expect: [{json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}]
+        run: 'migration\harness\surface\run.cmd {tools} {component} "{out}" cpp 1'
+        expect:
+          - {json: "{out}/surface.json", field: divergent_cases, op: "==", value: 0}
+          - {json: "{out}/surface.json", field: cases, op: ">=", value: 20}
 
   behavior-proposed:
     scope: component
