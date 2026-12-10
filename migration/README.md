@@ -54,3 +54,13 @@ Results: `migration/out/gates/<gate>/<target>/report.json` and one log per check
 - Files read: BMP GIF ICO JPEG JXR PNG TIFF DDS (WIC), WEBP (libwebp), stb_image fallback; EXIF from JPEG; `%APPDATA%\CactusViewer\config.json`; `%LOCALAPPDATA%\Voidstar\FilePilot\FPilot-Session.json`; registry HKLM font lookup; Explorer sort via IShellWindows.
 - Files written: `config.json`; saved images (WIC / stb_image_write); clipboard bitmap (CF_BITMAP); `save.ppm` in cwd (source.cpp:1338, not contractual); debug_log (DEBUG_MODE=1, not contractual).
 - Build options: DEBUG_MODE 0/1, `/subsystem:Windows`; resources `logo.ico`, VERSIONINFO 2.3.0.
+
+Covered by recorded surface cases (`corpus/surface/cases.jsonl`, both rows):
+
+- exe arguments and exit: `codec-*` (file), `folder-*`, `empty-folder` (directory), `no-argument`, `not-an-image`.
+- codecs: `codec-bmp|png|jpg|gif|tif|webp|ico|dds|jxr`, `alpha-png`, `alpha-webp`, `lossy-webp`; animation (web_anim): `anim-gif-paused`, `anim-webp-paused`; EXIF: `exif-1` .. `exif-8`.
+- folder scan and sort order: `folder-natural`, `folder-mixed`, `folder-unicode`, `folder-nonimages`, `folder-single`.
+- config.json: `config-missing`, `config-default`, `config-partial`, `config-unknown_keys`, `config-malformed_*`, one `config-key_<key>` per key.
+- input and GUI: `key-f11`, `key-f-fit`, `key-g`, `key-tab-panel`, `crop-mode`, `wheel-zoom`, `drag-pan`, `rotate-right`.
+- files written: `save-as-default|png|tif|dds` (Save As dialog); clipboard: `copy-ctrl-c`, `copy-then-keys`.
+- Not covered yet (follow-up Behavior tasks): drag and drop from Explorer, paint/blur/color adjust tools, FilePilot session and Explorer sort (external shell state, DQ-02).
