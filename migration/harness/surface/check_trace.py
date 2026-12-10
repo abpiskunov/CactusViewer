@@ -5,7 +5,7 @@ A case is genuine when the driver launched the application and observed it to th
 an "exit=" line, stderr is empty, and the exit code is not a driver failure (94 output not
 observable, 96 usage, 97 killed, 98 no window). Unless the application itself ended early
 ("application exited during step"), every scripted output must be in the case's files:
-shot:NAME -> out/shot-NAME.bmp, clip:NAME -> out/clip-NAME.bmp or out/clip-NAME.txt,
+shot:NAME -> out/shot-NAME.bmp, clip:NAME -> out/clip-NAME.bmp with pixel data (more than the 54-byte header),
 savedialog:I:NAME -> a saved file NAME (the dialog may change the extension of NAME).
 Exit 0 when every case is genuine and there are at least MIN_CASES cases.
 """
@@ -24,6 +24,7 @@ for line in open(sys.argv[1], encoding="utf8"):
         c[e["kind"]] = "".join(e["ret"]["lines"])
     elif e["kind"] == "fs":
         c["files"] = {k.replace("\\", "/") for k in e["state"]}
+        c["sizes"] = {k.replace("\\", "/"): v.get("size", 0) for k, v in e["state"].items()}
     elif e["kind"] == "exit":
         c["code"] = e["ret"]["code"]
 
@@ -36,8 +37,8 @@ def missing_outputs(c):
         op, _, arg = step.strip().partition(":")
         if op == "shot" and "out/shot-%s.bmp" % arg not in files:
             miss.append(step)
-        elif op == "clip" and not {"out/clip-%s.bmp" % arg, "out/clip-%s.txt" % arg} & files:
-            miss.append(step)
+        elif op == "clip" and (c.get("sizes", {}).get("out/clip-%s.bmp" % arg, 0) <= 54):
+            miss.append(step)  # absent, text fallback or header-only bitmap
         elif op == "savedialog":
             stem = posixpath.splitext(arg.partition(":")[2])[0]
             if not any(f == stem or f.startswith(stem + ".") for f in files):

@@ -26,9 +26,8 @@ application reads (GetCursorPos, WindowFromPoint) is a virtual one the driver mo
 not depend on the real cursor, on window focus or on what else is on the desktop.
 
 Outputs, all inside the cwd so that run-cases records them as files: out/shot-<NAME>.bmp (back
-buffer = client area), out/clip-<NAME>.bmp (CF_BITMAP of the clipboard) or, when the clipboard holds
-no readable bitmap, out/clip-<NAME>.txt saying what it holds; out/config.json (the file the
-application left in %APPDATA%\\CactusViewer); files the application saved. stdout: one line per
+buffer = client area), out/clip-<NAME>.bmp (CF_BITMAP of the clipboard; a missing or empty bitmap
+fails the case); out/config.json (the file the application left in %APPDATA%\\CactusViewer); files the application saved. stdout: one line per
 `title` step, clipboard formats, and the final exit code.
 Exit code: the application's exit code; 97 it did not close by itself and was killed; 98 it did not
 create a window; 96 usage error; 94 the harness could not observe a scripted output (hook not
@@ -643,10 +642,10 @@ def main(argv):
                 time.sleep(0.5)
                 c = clipboard_bitmap()
                 if isinstance(c, str):
-                    print("clip %s: %s" % (arg, c))
-                    write(os.path.join(out, "clip-%s.txt" % arg), (c + "\n").encode("ascii"))
-                else:
-                    write(os.path.join(out, "clip-%s.bmp" % arg), bmp_bytes(*c))
+                    die("clipboard %s holds no readable bitmap: %s" % (arg, c), 94)
+                if c[0] <= 0 or c[1] <= 0:
+                    die("clipboard %s bitmap is %dx%d" % (arg, c[0], c[1]), 94)
+                write(os.path.join(out, "clip-%s.bmp" % arg), bmp_bytes(*c))
             elif op == "close":
                 post(h, WM_CLOSE)
                 closed = True
