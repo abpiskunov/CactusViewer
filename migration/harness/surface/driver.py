@@ -375,14 +375,18 @@ def drag(h, x1, y1, x2, y2):
 
 
 def settle(h, limit=10.0):
-    """Wait until three consecutive captures are identical (or `limit` seconds pass)."""
-    end = time.time() + limit
+    """Wait until four consecutive captures are identical and 1.2 s have passed (or `limit` seconds pass).
+
+    The minimum covers a slow image load in the debug build, whose empty frames are identical too.
+    """
+    start = time.time()
+    end = start + limit
     prev, same = None, 0
     while time.time() < end:
         d = hashlib.sha1(capture(h)[2]).digest()
         same = same + 1 if d == prev else 0
         prev = d
-        if same >= 3:
+        if same >= 4 and time.time() - start >= 1.2:
             return True
         time.sleep(0.15)
     return False
@@ -657,7 +661,7 @@ def main(argv):
     if not closed and proc.poll() is None:
         post(h, WM_CLOSE)
     try:
-        code = proc.wait(timeout=15)
+        code = proc.wait(timeout=90)  # the debug CRT needs ~25 s to end the process after a save dialog
     except subprocess.TimeoutExpired:
         proc.kill()
         print("application did not close; killed")

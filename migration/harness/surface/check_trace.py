@@ -30,11 +30,12 @@ for line in open(sys.argv[1], encoding="utf8"):
 
 
 def missing_outputs(c):
-    if "application exited during step" in c.get("stdout", ""):
-        return []
+    early = "application exited during step" in c.get("stdout", "")
     files, miss = c.get("files", set()), []
     for step in c.get("steps", []):
         op, _, arg = step.strip().partition(":")
+        if early and op != "savedialog":  # a save dialog is required even when the application ended early
+            continue
         if op == "shot" and "out/shot-%s.bmp" % arg not in files:
             miss.append(step)
         elif op == "clip" and (c.get("sizes", {}).get("out/clip-%s.bmp" % arg, 0) <= 54):

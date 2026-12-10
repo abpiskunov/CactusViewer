@@ -9,7 +9,7 @@ cases = []
 
 
 def case(cid, args, steps):
-    cases.append({"id": cid, "args": ["--size", "700x800"] + args + ["--steps", ";".join(steps)], "timeout": 60})
+    cases.append({"id": cid, "args": ["--size", "700x800"] + args + ["--steps", ";".join(steps)], "timeout": 150 if any(s.startswith("savedialog") for s in steps) else 60})
 
 
 def open_img(cid, rel, extra=None, config=None):
@@ -52,7 +52,9 @@ for p in sorted(glob.glob(os.path.join(HERE, "..", "..", "corpus", "generated", 
     name = os.path.basename(p)[:-5]
     if name == "key_settings_autoplayGIFs":
         continue
-    open_img("config-" + name, "images/base.png", config="config/" + name + ".json")
+    # starting fullscreen shows the image at one of two zoom levels (race with the fullscreen switch): no screenshot
+    extra = ["settle", "title", "close"] if name == "key_settings_start_in_fullscreen" else None
+    open_img("config-" + name, "images/base.png", extra=extra, config="config/" + name + ".json")
 
 base = ["--stage", "images/base.png", "--open", "base.png"]
 case("key-f11", base, ["settle", "key:f11", "wait:800", "shot:full", "key:f11", "wait:800", "shot:back", "close"])
