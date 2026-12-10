@@ -11,6 +11,8 @@ set "REPEAT=%~5"
 set "CASES=migration\corpus\surface\cases.jsonl"
 set "PYTHONDONTWRITEBYTECODE=1"
 if not exist "%OUT%" md "%OUT%"
+call migration\harness\surface\build_hook.cmd
+if errorlevel 1 exit /b 1
 set IDX=0
 for %%R in (release debug) do (
     call :row %%R

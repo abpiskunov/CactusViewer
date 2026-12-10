@@ -185,6 +185,11 @@ def configs():
     write("config/malformed_truncated.json", dump(DEFAULT_CONFIG)[:300])
     write("config/partial.json", dump({"nearest_filtering": True, "settings_sort": False}))
     write("config/unknown_keys.json", dump({"unknown_key": 1, "settings_resetpos": 1}))
+    # GIF and WEBP load through the animation path, whose start zoom races the window setup under the
+    # default settings_resetzoom 0; fit-in zoom (resetzoom 1) on load makes their screenshots reproducible.
+    for name, extra in [("fit", {}), ("fit_paused", {"settings_autoplayGIFs": False})]:
+        d = dict(DEFAULT_CONFIG, settings_resetzoom=1, **extra)
+        write("config/%s.json" % name, dump(d))
 
 
 def folders():

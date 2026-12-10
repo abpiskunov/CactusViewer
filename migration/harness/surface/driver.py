@@ -16,19 +16,28 @@ row's binary, bin/CactusViewer.<row>.exe.
   --steps   wait:MS | settle | key:NAME[+NAME...] | hold:NAME:MS | wheel:N | move:X,Y | click:X,Y |
             rclick:X,Y | dclick:X,Y | drag:X1,Y1,X2,Y2 | shot:NAME | clip:NAME | title | focus | close |
             savedialog:0:PATH (answer the Save As dialog with PATH, default file type) | wins (debug dump)
-            shot:noisy* is captured but written to the system temp dir, not recorded
             (key names: a-z 0-9 left right up down home end pgup pgdn esc space enter tab delete f1-f12
             ctrl shift alt)
 
-Outputs, all inside the cwd so that run-cases records them as files: out/shot-<NAME>.bmp (client
-area), out/clip-<NAME>.bmp (CF_BITMAP of the clipboard), out/config.json (the file the application
-left in %APPDATA%\\CactusViewer). stdout: one line per `title` step and the final exit code.
+The application is started suspended and cvhook.dll (cvhook.c, built by build_hook.cmd into bin/) is
+loaded into it before it runs. Screenshots are the swap chain's back buffer read at Present (GDI and
+DWM capture do not see DXGI content when the session has no input desktop), and the cursor the
+application reads (GetCursorPos, WindowFromPoint) is a virtual one the driver moves, so a run does
+not depend on the real cursor, on window focus or on what else is on the desktop.
+
+Outputs, all inside the cwd so that run-cases records them as files: out/shot-<NAME>.bmp (back
+buffer = client area), out/clip-<NAME>.bmp (CF_BITMAP of the clipboard) or, when the clipboard holds
+no readable bitmap, out/clip-<NAME>.txt saying what it holds; out/config.json (the file the
+application left in %APPDATA%\\CactusViewer); files the application saved. stdout: one line per
+`title` step, clipboard formats, and the final exit code.
 Exit code: the application's exit code; 97 it did not close by itself and was killed; 98 it did not
-create a window; 96 usage error.
+create a window; 96 usage error; 94 the harness could not observe a scripted output (hook not
+loaded, screenshot not delivered or blank, Save As dialog absent).
 """
 import ctypes
 import ctypes.wintypes as wt
 import hashlib
+import mmap
 import os
 import shutil
 import struct
@@ -39,6 +48,7 @@ import time
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(2)
 except Exception:
@@ -91,6 +101,8 @@ class BITMAPINFOHEADER(ctypes.Structure):
 
 def die(msg, code=96):
     sys.stderr.write("driver: %s\n" % msg)
+    if APP is not None and APP.poll() is None:
+        APP.kill()
     sys.exit(code)
 
 
@@ -133,40 +145,145 @@ def bmp_bytes(w, h, bgra_topdown):
     return hdr + info + bytes(pix)
 
 
+class Shared(ctypes.Structure):
+    """Layout of struct Shared in cvhook.c (named mapping Local\\cvhook-<pid>)."""
+    _fields_ = [("ready", ctypes.c_long), ("iat", ctypes.c_long), ("cx", ctypes.c_long), ("cy", ctypes.c_long),
+                ("req", ctypes.c_long), ("done", ctypes.c_long), ("status", ctypes.c_long),
+                ("presents", ctypes.c_long), ("path", ctypes.c_wchar * 1024)]
+
+
+class STARTUPINFOW(ctypes.Structure):
+    _fields_ = [("cb", wt.DWORD), ("lpReserved", wt.LPWSTR), ("lpDesktop", wt.LPWSTR), ("lpTitle", wt.LPWSTR),
+                ("dwX", wt.DWORD), ("dwY", wt.DWORD), ("dwXSize", wt.DWORD), ("dwYSize", wt.DWORD),
+                ("dwXCountChars", wt.DWORD), ("dwYCountChars", wt.DWORD), ("dwFillAttribute", wt.DWORD),
+                ("dwFlags", wt.DWORD), ("wShowWindow", wt.WORD), ("cbReserved2", wt.WORD),
+                ("lpReserved2", ctypes.c_void_p), ("hStdInput", wt.HANDLE), ("hStdOutput", wt.HANDLE),
+                ("hStdError", wt.HANDLE)]
+
+
+class PROCESS_INFORMATION(ctypes.Structure):
+    _fields_ = [("hProcess", wt.HANDLE), ("hThread", wt.HANDLE), ("dwProcessId", wt.DWORD), ("dwThreadId", wt.DWORD)]
+
+
+kernel32.CreateProcessW.argtypes = [wt.LPCWSTR, wt.LPWSTR, ctypes.c_void_p, ctypes.c_void_p, wt.BOOL, wt.DWORD,
+                                    ctypes.c_void_p, wt.LPCWSTR, ctypes.POINTER(STARTUPINFOW),
+                                    ctypes.POINTER(PROCESS_INFORMATION)]
+kernel32.VirtualAllocEx.restype = ctypes.c_void_p
+kernel32.VirtualAllocEx.argtypes = [wt.HANDLE, ctypes.c_void_p, ctypes.c_size_t, wt.DWORD, wt.DWORD]
+kernel32.WriteProcessMemory.argtypes = [wt.HANDLE, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p]
+kernel32.GetModuleHandleW.restype = wt.HMODULE
+kernel32.GetProcAddress.restype = ctypes.c_void_p
+kernel32.GetProcAddress.argtypes = [wt.HMODULE, ctypes.c_char_p]
+kernel32.QueueUserAPC.argtypes = [ctypes.c_void_p, wt.HANDLE, ctypes.c_void_p]
+kernel32.ResumeThread.argtypes = [wt.HANDLE]
+kernel32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+kernel32.GetExitCodeProcess.argtypes = [wt.HANDLE, ctypes.POINTER(wt.DWORD)]
+kernel32.TerminateProcess.argtypes = [wt.HANDLE, wt.UINT]
+kernel32.CloseHandle.argtypes = [wt.HANDLE]
+
+APP = None
+WM_NULL = 0x0000
+
+
+class AppExited(Exception):
+    """The application ended (e.g. crashed) while the driver waited on it: recorded, not a driver failure."""
+
+
+class App:
+    """The application, started suspended with cvhook.dll queued to load before its entry point."""
+
+    def __init__(self, cmd, cwd, dll):
+        si = STARTUPINFOW()
+        si.cb = ctypes.sizeof(si)
+        pi = PROCESS_INFORMATION()
+        line = ctypes.create_unicode_buffer(subprocess.list2cmdline(cmd))
+        if not kernel32.CreateProcessW(cmd[0], line, None, None, False, 0x4, None, cwd, ctypes.byref(si), ctypes.byref(pi)):
+            die("CreateProcess failed (%d)" % ctypes.get_last_error(), 94)
+        self.handle, self.pid, self.returncode = pi.hProcess, pi.dwProcessId, None
+        self.map = mmap.mmap(-1, ctypes.sizeof(Shared), tagname="Local\\cvhook-%d" % self.pid)
+        self.shared = Shared.from_buffer(self.map)
+        self.shared.cx = self.shared.cy = -10000  # outside the window until the script moves it
+        path = ctypes.create_unicode_buffer(dll)
+        size = ctypes.sizeof(path)
+        remote = kernel32.VirtualAllocEx(self.handle, None, size, 0x3000, 0x04)
+        load = kernel32.GetProcAddress(kernel32.GetModuleHandleW("kernel32.dll"), b"LoadLibraryW")
+        if not (remote and kernel32.WriteProcessMemory(self.handle, remote, path, size, None)
+                and kernel32.QueueUserAPC(load, pi.hThread, remote)):
+            err = ctypes.get_last_error()
+            self.kill()
+            die("could not queue cvhook.dll (%d)" % err, 94)
+        kernel32.ResumeThread(pi.hThread)
+        kernel32.CloseHandle(pi.hThread)
+
+    def poll(self):
+        if self.returncode is None and kernel32.WaitForSingleObject(self.handle, 0) == 0:
+            c = wt.DWORD()
+            kernel32.GetExitCodeProcess(self.handle, ctypes.byref(c))
+            self.returncode = c.value
+        return self.returncode
+
+    def wait(self, timeout):
+        if kernel32.WaitForSingleObject(self.handle, int(timeout * 1000)) != 0:
+            raise subprocess.TimeoutExpired("app", timeout)
+        return self.poll()
+
+    def kill(self):
+        kernel32.TerminateProcess(self.handle, 1)
+        kernel32.WaitForSingleObject(self.handle, 10000)
+
+    def wait_hooks(self, limit=20.0):
+        end = time.time() + limit
+        while time.time() < end and self.shared.ready == 0 and self.poll() is None:
+            time.sleep(0.02)
+        return self.shared.ready, self.shared.iat
+
+
 def capture(h):
-    """Client-area pixels as BGRA top-down (PrintWindow, so other windows never leak in)."""
-    wr, cr = wt.RECT(), wt.RECT()
-    user32.GetWindowRect(h, ctypes.byref(wr))
-    pt = wt.POINT(0, 0)
-    user32.ClientToScreen(h, ctypes.byref(pt))
-    user32.GetClientRect(h, ctypes.byref(cr))
-    ww, wh = wr.right - wr.left, wr.bottom - wr.top
-    cw, ch = cr.right - cr.left, cr.bottom - cr.top
-    ox, oy = pt.x - wr.left, pt.y - wr.top
-    sdc = user32.GetDC(None)
-    mdc = gdi32.CreateCompatibleDC(sdc)
-    bmp = gdi32.CreateCompatibleBitmap(sdc, ww, wh)
-    old = gdi32.SelectObject(mdc, bmp)
-    user32.PrintWindow(h, mdc, 2)  # PW_RENDERFULLCONTENT
-    gdi32.SelectObject(mdc, old)
-    bi = BITMAPINFOHEADER(ctypes.sizeof(BITMAPINFOHEADER), ww, -wh, 1, 32, 0)
-    buf = ctypes.create_string_buffer(ww * wh * 4)
-    gdi32.GetDIBits(mdc, bmp, 0, wh, buf, ctypes.byref(bi), 0)
-    gdi32.DeleteObject(bmp)
-    gdi32.DeleteDC(mdc)
-    user32.ReleaseDC(None, sdc)
-    raw = buf.raw
-    rows = [raw[(oy + y) * ww * 4 + ox * 4:(oy + y) * ww * 4 + (ox + cw) * 4] for y in range(ch)]
-    return cw, ch, b"".join(rows)
+    """Client-area pixels as BGRA top-down: the back buffer the application presents next."""
+    s = APP.shared
+    tmp = os.path.join(tempfile.gettempdir(), "cvhook-%d.raw" % APP.pid)
+    s.path = tmp
+    s.req = s.req + 1
+    end = time.time() + 10
+    while s.done != s.req:
+        if APP.poll() is not None:
+            raise AppExited()
+        if time.time() > end:
+            die("screenshot not delivered (no Present; %d presents so far)" % s.presents, 94)
+        post(h, WM_NULL)  # wakes the message wait, so the application renders and presents a frame
+        time.sleep(0.03)
+    if s.status < 0:
+        die("screenshot failed: HRESULT 0x%08X" % (s.status & 0xFFFFFFFF), 94)
+    with open(tmp, "rb") as f:
+        data = f.read()
+    os.remove(tmp)
+    magic, w, ht, fmt = struct.unpack_from("<4sIII", data)
+    px = bytearray(data[16:16 + w * ht * 4])
+    if magic != b"CVHK" or len(px) != w * ht * 4:
+        die("screenshot file malformed", 94)
+    if fmt in (28, 29):  # R8G8B8A8: swap to BGRA
+        px[0::4], px[2::4] = px[2::4], px[0::4]
+    elif fmt not in (87, 91):  # B8G8R8A8
+        die("screenshot format %d not supported" % fmt, 94)
+    return w, ht, bytes(px)
+
+
+class BITMAP(ctypes.Structure):
+    _fields_ = [("bmType", wt.LONG), ("bmWidth", wt.LONG), ("bmHeight", wt.LONG), ("bmWidthBytes", wt.LONG),
+                ("bmPlanes", wt.WORD), ("bmBitsPixel", wt.WORD), ("bmBits", ctypes.c_void_p)]
+
+
+gdi32.GetObjectW.argtypes = [wt.HANDLE, ctypes.c_int, ctypes.c_void_p]
 
 
 def clipboard_bitmap():
+    """(w, h, BGRA top-down) of the clipboard's CF_BITMAP, or a text saying why there is none."""
     for _ in range(20):
         if user32.OpenClipboard(None):
             break
         time.sleep(0.05)
     else:
-        return None
+        return "clipboard could not be opened"
     try:
         fmts, f = [], 0
         user32.EnumClipboardFormats.argtypes = [wt.UINT]
@@ -177,18 +294,19 @@ def clipboard_bitmap():
             fmts.append(f)
         print("clipboard formats=%s" % fmts)
         if not user32.IsClipboardFormatAvailable(2):  # CF_BITMAP
-            return None
+            return "formats=%s; no CF_BITMAP" % fmts
         hbm = user32.GetClipboardData(2)
-        if not hbm:
-            return None
+        bm = BITMAP()
+        if not hbm or not gdi32.GetObjectW(hbm, ctypes.sizeof(bm), ctypes.byref(bm)):
+            return "formats=%s; CF_BITMAP handle is not a valid bitmap" % fmts
+        w, h = bm.bmWidth, abs(bm.bmHeight)
         sdc = user32.GetDC(None)
-        bi = BITMAPINFOHEADER(ctypes.sizeof(BITMAPINFOHEADER), 0, 0, 1, 32, 0)
-        gdi32.GetDIBits(sdc, hbm, 0, 0, None, ctypes.byref(bi), 0)
-        w, h = bi.biWidth, abs(bi.biHeight)
         bi = BITMAPINFOHEADER(ctypes.sizeof(BITMAPINFOHEADER), w, -h, 1, 32, 0)
         buf = ctypes.create_string_buffer(w * h * 4)
-        gdi32.GetDIBits(sdc, hbm, 0, h, buf, ctypes.byref(bi), 0)
+        n = gdi32.GetDIBits(sdc, hbm, 0, h, buf, ctypes.byref(bi), 0)
         user32.ReleaseDC(None, sdc)
+        if n != h:
+            return "formats=%s; CF_BITMAP %dx%d pixels not readable" % (fmts, w, h)
         return w, h, buf.raw
     finally:
         user32.CloseClipboard()
@@ -224,10 +342,8 @@ def press(h, chord, hold=0.0):
 
 
 def warp(h, x, y, flags=0):
-    """Move the real cursor (the application reads GetCursorPos) and tell the window about it."""
-    pt = wt.POINT(x, y)
-    user32.ClientToScreen(h, ctypes.byref(pt))
-    user32.SetCursorPos(pt.x, pt.y)
+    """Move the virtual cursor (the application reads GetCursorPos) and tell the window about it."""
+    APP.shared.cx, APP.shared.cy = x, y  # client coordinates; cvhook converts them for GetCursorPos
     post(h, WM_MOUSEMOVE, flags, lp(x, y))
 
 
@@ -311,12 +427,13 @@ def answer_save_dialog(pid, path, filter_index):
     dlg = None
     for _ in range(100):
         dlg = find_dialog(pid)
-        if dlg:
+        if dlg or APP.poll() is not None:
             break
         time.sleep(0.1)
+    if APP.poll() is not None:
+        raise AppExited()
     if not dlg:
-        print("no save dialog appeared")
-        return
+        die("no save dialog appeared", 94)
     time.sleep(0.8)
     edit = first_edit(dlg)
     edit_parent = user32.GetParent(edit) if edit else 0
@@ -332,14 +449,26 @@ def answer_save_dialog(pid, path, filter_index):
             return True
 
         user32.EnumChildWindows(dlg, cb_t(cb), 0)
-        if combos:
-            combo = combos[0]
-            user32.SendMessageW(combo, 0x014E, filter_index - 1, 0)  # CB_SETCURSEL
-            cid = user32.GetDlgCtrlID(combo)
-            user32.SendMessageW(user32.GetParent(combo), 0x111, (1 << 16) | (cid & 0xFFFF), combo)  # CBN_SELCHANGE
-            time.sleep(0.5)
-        else:
-            print("no file type combo")
+        if not combos:
+            die("no file type list in the save dialog", 94)
+        # arrow keys on the focused list, so the list itself notifies the dialog of the new file type
+        combo = combos[0]
+        me = kernel32.GetCurrentThreadId()
+        them = user32.GetWindowThreadProcessId(combo, None)
+        user32.AttachThreadInput(me, them, True)
+        user32.SetFocus(combo)
+        for _ in range(16):
+            cur = user32.SendMessageW(combo, 0x0147, 0, 0)  # CB_GETCURSEL
+            if cur == filter_index - 1:
+                break
+            key = VK["down"] if cur < filter_index - 1 else VK["up"]
+            user32.SendMessageW(combo, WM_KEYDOWN, key, 0)
+            user32.SendMessageW(combo, WM_KEYUP, key, 0)
+            time.sleep(0.2)
+        user32.AttachThreadInput(me, them, False)
+        if user32.SendMessageW(combo, 0x0147, 0, 0) != filter_index - 1:
+            die("could not select file type %d in the save dialog" % filter_index, 94)
+        time.sleep(0.5)
     if edit:
         buf = ctypes.create_unicode_buffer(path)
         user32.SendMessageW(edit, 0x000C, 0, ctypes.addressof(buf))  # WM_SETTEXT
@@ -415,9 +544,15 @@ def main(argv):
     if opn is not None:
         cmd.append(opn if os.path.isabs(opn) else os.path.join(cwd, opn.replace("/", os.sep)))
     out = os.path.join(cwd, "out")
+    dll = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", "cvhook.dll")
+    if not os.path.isfile(dll):
+        die("missing %s (run migration\\harness\\surface\\build_hook.cmd)" % dll)
     clear_clipboard()
-    user32.SetCursorPos(0, 0)  # the real cursor survives between runs; hovering the GUI bar at startup changes the saved config
-    proc = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    global APP
+    proc = APP = App(cmd, cwd, dll)
+    ready, iat = proc.wait_hooks()
+    if proc.poll() is None and (ready != 1 or iat != 3):
+        die("cvhook not active (ready=%d, imports patched=%d)" % (ready, iat), 94)
     h = None
     end = time.time() + 20
     while time.time() < end and h is None and proc.poll() is None:
@@ -441,92 +576,91 @@ def main(argv):
         nh = (wr.bottom - wr.top) - (cr.bottom - cr.top) + size[1]
         user32.SetWindowPos(h, None, wr.left, wr.top, nw, nh, 0x14)  # NOZORDER | NOACTIVATE
         time.sleep(0.3)
-    settle(h)
-    closed = False
-    for step in [s.strip() for s in steps.split(";") if s.strip()]:
-        op, _, arg = step.partition(":")
-        if proc.poll() is not None:
-            print("application exited during step %s" % step)
-            break
-        if op == "wait":
-            time.sleep(int(arg) / 1000.0)
-        elif op == "settle":
-            print("settled=%s" % settle(h))
-        elif op == "focus":
-            user32.SetForegroundWindow(h)
-        elif op == "key":
-            press(h, arg)
-        elif op == "hold":
-            k, _, ms = arg.partition(":")
-            press(h, k, int(ms) / 1000.0)
-        elif op == "wheel":
-            post(h, WM_MOUSEWHEEL, ((int(arg) * 120) << 16) & 0xFFFFFFFF, 0)
-            time.sleep(FRAME * 2)
-        elif op == "move":
-            x, y = (int(v) for v in arg.split(","))
-            warp(h, x, y)
-            time.sleep(FRAME * 3)
-        elif op in ("click", "rclick", "dclick"):
-            x, y = (int(v) for v in arg.split(","))
-            mouse(h, op, x, y)
-        elif op == "drag":
-            drag(h, *[int(v) for v in arg.split(",")])
-        elif op == "wins":
-            cbt = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
+    closed, step = False, "(startup)"
+    try:
+        settle(h)
+        for step in [s.strip() for s in steps.split(";") if s.strip()]:
+            op, _, arg = step.partition(":")
+            if proc.poll() is not None:
+                print("application exited during step %s" % step)
+                break
+            if op == "wait":
+                time.sleep(int(arg) / 1000.0)
+            elif op == "settle":
+                print("settled=%s" % settle(h))
+            elif op == "focus":
+                user32.SetForegroundWindow(h)
+            elif op == "key":
+                press(h, arg)
+            elif op == "hold":
+                k, _, ms = arg.partition(":")
+                press(h, k, int(ms) / 1000.0)
+            elif op == "wheel":
+                post(h, WM_MOUSEWHEEL, ((int(arg) * 120) << 16) & 0xFFFFFFFF, 0)
+                time.sleep(FRAME * 2)
+            elif op == "move":
+                x, y = (int(v) for v in arg.split(","))
+                warp(h, x, y)
+                time.sleep(FRAME * 3)
+            elif op in ("click", "rclick", "dclick"):
+                x, y = (int(v) for v in arg.split(","))
+                mouse(h, op, x, y)
+            elif op == "drag":
+                drag(h, *[int(v) for v in arg.split(",")])
+            elif op == "wins":
+                cbt = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
 
-            def top(hh, _):
-                p = wt.DWORD()
-                user32.GetWindowThreadProcessId(hh, ctypes.byref(p))
-                if p.value == proc.pid and user32.IsWindowVisible(hh):
-                    cl = ctypes.create_unicode_buffer(64)
-                    user32.GetClassNameW(hh, cl, 64)
-                    print("window %s %r" % (cl.value, title(hh)))
-                    if cl.value == "#32770":
-                        def kid(c, _):
-                            k = ctypes.create_unicode_buffer(64)
-                            user32.GetClassNameW(c, k, 64)
-                            print("  child %s id=%d %r visible=%s" % (k.value, user32.GetDlgCtrlID(c), title(c), bool(user32.IsWindowVisible(c))))
-                            return True
-                        user32.EnumChildWindows(hh, cbt(kid), 0)
-                return True
+                def top(hh, _):
+                    p = wt.DWORD()
+                    user32.GetWindowThreadProcessId(hh, ctypes.byref(p))
+                    if p.value == proc.pid and user32.IsWindowVisible(hh):
+                        cl = ctypes.create_unicode_buffer(64)
+                        user32.GetClassNameW(hh, cl, 64)
+                        print("window %s %r" % (cl.value, title(hh)))
+                        if cl.value == "#32770":
+                            def kid(c, _):
+                                k = ctypes.create_unicode_buffer(64)
+                                user32.GetClassNameW(c, k, 64)
+                                print("  child %s id=%d %r visible=%s" % (k.value, user32.GetDlgCtrlID(c), title(c), bool(user32.IsWindowVisible(c))))
+                                return True
+                            user32.EnumChildWindows(hh, cbt(kid), 0)
+                    return True
 
-            user32.EnumWindows(cbt(top), 0)
-        elif op == "savedialog":  # savedialog:<file type index, 0 = dialog default>:<name>
-            idx, _, name = arg.partition(":")
-            p = name if os.path.isabs(name) else os.path.join(cwd, name.replace("/", os.sep))
-            answer_save_dialog(proc.pid, p, int(idx))
-        elif op == "title":
-            print("title=%s" % title(h))
-        elif op == "shot":
-            settle(h)
-            w, ht, px = capture(h)
-            # shots named noisy* vary between runs of the C++ (animation, fullscreen, GPU): taken
-            # and written outside the cwd, so they are not part of the recorded observation
-            noisy = arg.startswith("noisy")
-            base = (os.environ.get("CV_NOISY_DIR") or tempfile.gettempdir()) if noisy else out
-            write(os.path.join(base, "shot-%s.bmp" % arg), bmp_bytes(w, ht, px))
-            if noisy:
-                print("shot %s: %dx%d (pixels not recorded)" % (arg, w, ht))
-        elif op == "clip":
-            time.sleep(0.5)
-            c = clipboard_bitmap()
-            if c is None:
-                print("clip %s: no bitmap" % arg)
+                user32.EnumWindows(cbt(top), 0)
+            elif op == "savedialog":  # savedialog:<file type index, 0 = dialog default>:<name>
+                idx, _, name = arg.partition(":")
+                p = name if os.path.isabs(name) else os.path.join(cwd, name.replace("/", os.sep))
+                answer_save_dialog(proc.pid, p, int(idx))
+            elif op == "title":
+                print("title=%s" % title(h))
+            elif op == "shot":
+                settle(h)
+                w, ht, px = capture(h)
+                if len(set(px[i:i + 3] for i in range(0, len(px), 4))) < 2:
+                    die("screenshot %s is one uniform colour" % arg, 94)
+                write(os.path.join(out, "shot-%s.bmp" % arg), bmp_bytes(w, ht, px))
+            elif op == "clip":
+                time.sleep(0.5)
+                c = clipboard_bitmap()
+                if isinstance(c, str):
+                    print("clip %s: %s" % (arg, c))
+                    write(os.path.join(out, "clip-%s.txt" % arg), (c + "\n").encode("ascii"))
+                else:
+                    write(os.path.join(out, "clip-%s.bmp" % arg), bmp_bytes(*c))
+            elif op == "close":
+                post(h, WM_CLOSE)
+                closed = True
+                break
             else:
-                write(os.path.join(out, "clip-%s.bmp" % arg), bmp_bytes(*c))
-        elif op == "close":
-            post(h, WM_CLOSE)
-            closed = True
-            break
-        else:
-            die("unknown step " + step)
+                die("unknown step " + step)
+    except AppExited:
+        print("application exited during step %s" % step)
     if not closed and proc.poll() is None:
         post(h, WM_CLOSE)
     try:
         code = proc.wait(timeout=15)
     except subprocess.TimeoutExpired:
         proc.kill()
-        proc.wait()
         print("application did not close; killed")
         return 97
     cfg = os.path.join(cfg_dir, "config.json")
@@ -541,4 +675,5 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main(sys.argv[1:]))
