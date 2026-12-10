@@ -8,8 +8,8 @@ OUT = os.path.join(HERE, "..", "..", "corpus", "surface", "cases.jsonl")
 cases = []
 
 
-def case(cid, args, steps):
-    cases.append({"id": cid, "args": ["--size", "700x800"] + args + ["--steps", ";".join(steps)], "timeout": 150 if any(s.startswith("savedialog") for s in steps) else 60})
+def case(cid, args, steps, size=True):
+    cases.append({"id": cid, "args": (["--size", "700x800"] if size else []) + args + ["--steps", ";".join(steps)], "timeout": 150 if any(s.startswith("savedialog") for s in steps) else 60})
 
 
 def open_img(cid, rel, extra=None, config=None):
@@ -52,9 +52,14 @@ for p in sorted(glob.glob(os.path.join(HERE, "..", "..", "corpus", "generated", 
     name = os.path.basename(p)[:-5]
     if name == "key_settings_autoplayGIFs":
         continue
-    # starting fullscreen shows the image at one of two zoom levels (race with the fullscreen switch): no screenshot
+    # starting fullscreen under resetzoom 0 shows the image at one of two zoom levels (C++ race with the
+    # fullscreen switch): this case records title, config and exit; startup-fullscreen below has the screenshot
     extra = ["settle", "title", "close"] if name == "key_settings_start_in_fullscreen" else None
     open_img("config-" + name, "images/base.png", extra=extra, config="config/" + name + ".json")
+
+# Startup in fullscreen at 100% zoom (reproducible). No --size: the window is the screen, as the application sets it.
+case("startup-fullscreen", ["--stage", "images/base.png", "--config", "config/fullscreen_zoom100.json", "--open", "base.png"],
+     ["settle", "title", "shot:main", "close"], size=False)
 
 base = ["--stage", "images/base.png", "--open", "base.png"]
 case("key-f11", base, ["settle", "key:f11", "wait:800", "shot:full", "key:f11", "wait:800", "shot:back", "close"])
@@ -64,12 +69,10 @@ case("key-tab-panel", base, ["settle", "key:tab", "wait:300", "shot:tab", "close
 case("crop-mode", base, ["settle", "key:c", "wait:1500", "drag:200,200,450,450", "wait:1500", "shot:crop", "close"])
 case("wheel-zoom", base, ["settle", "wheel:3", "wait:300", "shot:zoom-in", "wheel:-6", "wait:300", "shot:zoom-out", "close"])
 case("drag-pan", base, ["settle", "wheel:4", "wait:300", "drag:350,400,250,300", "wait:300", "shot:pan", "close"])
-case("save-as-default", base,
-     ["settle", "move:350,700", "wait:400", "move:145,695", "wait:300", "click:145,695", "savedialog:0:saved.dat", "wait:800", "close"])
+SAVE_CLICK = ["settle", "move:350,700", "settle", "move:145,695", "settle", "click:145,695"]  # settle: bar fully shown
+case("save-as-default", base, SAVE_CLICK + ["savedialog:0:saved.dat", "wait:800", "close"])
 for idx, ext in [(2, "png"), (3, "tif"), (4, "dds")]:
-    case("save-as-" + ext, base,
-         ["settle", "move:350,700", "wait:400", "move:145,695", "wait:300", "click:145,695",
-          "savedialog:%d:saved.%s" % (idx, ext), "wait:800", "close"])
+    case("save-as-" + ext, base, SAVE_CLICK + ["savedialog:%d:saved.%s" % (idx, ext), "wait:800", "close"])
 case("copy-ctrl-c", base, ["settle", "key:ctrl+c", "wait:500", "clip:copy", "close"])
 case("copy-then-keys", base, ["settle", "key:ctrl+c", "wait:500", "clip:copy", "key:right", "wait:300", "key:f", "wait:300", "shot:after", "close"])
 case("rotate-right", base, ["settle", "move:350,700", "wait:400", "move:570,627", "wait:300", "click:570,627", "wait:300", "shot:rot", "close"])

@@ -3,5 +3,5 @@
  "masks": [],
  "rewrites": [],
  "unstable_sequences": [],
- "note": "Noise learning: the C++ was run against itself with compare.repeats 3 on both rows (release and debug, 78 cases each); run-cases flags a case as flaky when its repeats differ and none did. Every recorded observation (stdout, exit, config.json, saved files, D3D11 back-buffer screenshots, clipboard bitmaps) is stable, so no mask, rewrite or unstable sequence is proposed. If a later GPU or driver shows pixel noise in screenshots (DQ-02), the Triage proposes ignoring only state.out/shot-*.bmp.sha256 for the affected cases."
+ "note": "Noise learning: the C++ was run against itself with compare.repeats 3 on both rows (release and debug, 79 cases each); run-cases flags a case as flaky when its repeats differ and none did. Every recorded observation (stdout, exit, config.json, saved files, D3D11 back-buffer screenshots, clipboard bitmaps) is stable, so no mask, rewrite or unstable sequence is proposed. If a later GPU or driver shows pixel noise in screenshots (DQ-02), the Triage proposes ignoring only state.out/shot-*.bmp.sha256 for the affected cases."
 }

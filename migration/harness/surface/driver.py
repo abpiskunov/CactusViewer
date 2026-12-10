@@ -428,7 +428,7 @@ def answer_save_dialog(pid, path, filter_index):
     """Type `path` into the common save dialog and accept it (IDOK)."""
     user32.SendMessageW.argtypes = [wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM]
     dlg = None
-    for _ in range(100):
+    for _ in range(300):  # 30 s: under load the debug build takes longer than 10 s to show the dialog
         dlg = find_dialog(pid)
         if dlg or APP.poll() is not None:
             break

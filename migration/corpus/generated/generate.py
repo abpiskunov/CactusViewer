@@ -190,6 +190,11 @@ def configs():
     for name, extra in [("fit", {}), ("fit_paused", {"settings_autoplayGIFs": False})]:
         d = dict(DEFAULT_CONFIG, settings_resetzoom=1, **extra)
         write("config/%s.json" % name, dump(d))
+    # Starting in fullscreen under settings_resetzoom 0 shows the image at one of two zooms (C++ race between
+    # the first image scale and the fullscreen resize, seen 400% vs 442%); 100% zoom (resetzoom 4) is
+    # reproducible, so the startup-fullscreen screenshot uses it.
+    write("config/fullscreen_zoom100.json",
+          dump(dict(DEFAULT_CONFIG, settings_start_in_fullscreen=True, settings_resetzoom=4)))
 
 
 def folders():
